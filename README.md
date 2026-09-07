@@ -1,4 +1,5 @@
 # Advent Of Code
+
 Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning multiple years and languages.
 
 ## Structure
@@ -29,11 +30,28 @@ adventofcode/
 
 ### 2025 — TypeScript
 - Same consolidated pattern as 2024: single `advent.ts` file
-- Follows a documented convention in `agent.md`:
+- Follows a documented convention in [agent.md](2025/agent.md):
   - Per-day functions: `day_N_parser`, `day_N_1`, `day_N_2`
   - Run via `npx ts-node advent.ts <day> <part> [input_file]`
   - Inputs in `inputs/N.txt`, test variants as `inputs/N-test.txt`
   - A switch statement at the bottom of `advent.ts` routes to the correct day/part
+
+## Running Solutions
+
+**Python (2018):**
+```bash
+python3 2018/day1/day1.py
+```
+
+**Go (2021):**
+```bash
+cd 2021/day1 && go run day1.go
+```
+
+**TypeScript (2024, 2025):**
+```bash
+cd 2024 && npm install && npx ts-node advent.ts <day> <part> [input_file]
+```
 
 ## Development Workflow (2024/2025 pattern)
 
