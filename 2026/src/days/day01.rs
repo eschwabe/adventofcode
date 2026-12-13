@@ -6,14 +6,15 @@ use std::cmp::Reverse;
 use std::collections::HashMap;
 
 pub fn part1(input: &str) -> Option<String> {
-    let ids = parse(input)?;
-    let ranked = ids_by_frequency(&ids);
-    let top_three = ranked.get(..3)?;
-    Some(top_three.iter().product::<u64>().to_string())
+    let ranked = ids_by_frequency(&parse(input)?);
+    let most_common = ranked.first_chunk::<3>()?;
+    Some(most_common.iter().product::<u64>().to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let ranked = ids_by_frequency(&parse(input)?);
+    let least_common = ranked.last_chunk::<3>()?;
+    Some(least_common.iter().product::<u64>().to_string())
 }
 
 fn parse(input: &str) -> Option<Vec<u64>> {
@@ -45,5 +46,13 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("186276"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("1-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("193050"));
     }
 }
