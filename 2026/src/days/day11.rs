@@ -1,6 +1,12 @@
 //! Day 11: Sprawling Warehouse
 //!
 //! Interpret a one-register program whose instructions may each carry a condition.
+//! To find every start value that gives a known result, walk the program backwards,
+//! keeping the possible accumulator values as ranges because there can be very many.
+//!
+//! Values are assumed to fit in an `i64`, which the puzzle doesn't promise.
+
+use std::ops::Range;
 
 const ITEM: i64 = 2026;
 
@@ -9,8 +15,13 @@ pub fn part1(input: &str) -> Option<String> {
     Some(run(&program, ITEM).to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let program = parse(input)?;
+    let count: i64 = starts_producing(&program, ITEM)
+        .iter()
+        .map(|range| range.end - range.start)
+        .sum();
+    Some(count.to_string())
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -73,6 +84,39 @@ fn run(program: &[Instruction], start: i64) -> i64 {
         .fold(start, |acc, instruction| instruction.execute(acc))
 }
 
+/// Every start value for which the program ends with `result`, as sorted,
+/// non-overlapping ranges.
+fn starts_producing(program: &[Instruction], result: i64) -> Vec<Range<i64>> {
+    let target = result..result + 1;
+    program
+        .iter()
+        .rev()
+        .fold(vec![target], |after, instruction| {
+            let before = after
+                .iter()
+                .flat_map(|range| instruction.inputs_producing(range))
+                .collect();
+            merge(before)
+        })
+}
+
+/// Sort ranges and join those that touch or overlap.
+fn merge(mut ranges: Vec<Range<i64>>) -> Vec<Range<i64>> {
+    ranges.sort_unstable_by_key(|range| range.start);
+    let mut merged: Vec<Range<i64>> = Vec::new();
+    for range in ranges {
+        match merged.last_mut() {
+            Some(last) if range.start <= last.end => last.end = last.end.max(range.end),
+            _ => merged.push(range),
+        }
+    }
+    merged
+}
+
+fn intersect(a: &Range<i64>, b: &Range<i64>) -> Range<i64> {
+    a.start.max(b.start)..a.end.min(b.end)
+}
+
 impl Instruction {
     fn execute(self, acc: i64) -> i64 {
         let applies = match self.condition {
@@ -88,6 +132,24 @@ impl Instruction {
             Operation::SubtractFrom(x) => x - acc,
         }
     }
+
+    /// The accumulator values that this instruction turns into a value in `outputs`:
+    /// those it changes, and those its condition leaves alone.
+    fn inputs_producing(self, outputs: &Range<i64>) -> impl Iterator<Item = Range<i64>> {
+        let undone = match self.operation {
+            Operation::Add(x) => outputs.start - x..outputs.end - x,
+            // Negating flips the range, so the exclusive end moves to the other side.
+            Operation::SubtractFrom(x) => x - outputs.end + 1..x - outputs.start + 1,
+        };
+        let (applies, skips) = match self.condition {
+            None => (i64::MIN..i64::MAX, 0..0),
+            Some(Condition::LessThan(limit)) => (i64::MIN..limit, limit..i64::MAX),
+            Some(Condition::GreaterThan(limit)) => (limit + 1..i64::MAX, i64::MIN..limit + 1),
+        };
+        [intersect(&undone, &applies), intersect(outputs, &skips)]
+            .into_iter()
+            .filter(|range| !range.is_empty())
+    }
 }
 
 #[cfg(test)]
@@ -100,6 +162,36 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("3545"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("11-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("40"));
+    }
+
+    #[test]
+    fn part2_example_locations() {
+        let (Some(input), Some(listed)) = (
+            crate::example("11-test.txt"),
+            crate::example("11-4-test.txt"),
+        ) else {
+            return;
+        };
+        let expected: Vec<i64> = listed
+            .split([',', '\n'])
+            .map(str::trim)
+            .filter(|id| !id.is_empty())
+            .map(|id| id.parse().unwrap())
+            .collect();
+        let program = parse(&input).unwrap();
+        let found: Vec<i64> = starts_producing(&program, ITEM)
+            .into_iter()
+            .flatten()
+            .collect();
+        assert_eq!(found, expected);
     }
 
     #[test]
