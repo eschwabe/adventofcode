@@ -10,6 +10,7 @@ adventofcode/
 ├── 2021/   # Go solutions
 ├── 2024/   # TypeScript solutions (single-file)
 ├── 2025/   # TypeScript solutions (single-file)
+├── 2026/   # Rust solutions (one file per day)
 └── README.md
 ```
 
@@ -36,6 +37,13 @@ adventofcode/
   - Inputs in `inputs/N.txt`, test variants as `inputs/N-test.txt`
   - A switch statement at the bottom of `advent.ts` routes to the correct day/part
 
+### 2026 — Rust
+- One Cargo project, standard library only, with a file per day in `src/days/` (`day01.rs` through `day12.rs`)
+- Conventions are documented in [agent.md](2026/agent.md):
+  - Each day exposes `part1` and `part2`, with tests for the puzzle's examples in the same file
+  - A `verify` command runs every day and compares the results with the accepted answers
+- Puzzle inputs, examples and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying). Tests that need a missing file are skipped with a note.
+
 ## Running Solutions
 
 **Python (2018):**
@@ -53,6 +61,19 @@ cd 2021/day1 && go run day1.go
 cd 2024 && npm install && npx ts-node advent.ts <day> <part> [input_file]
 ```
 
+**Rust (2026):**
+
+The Rust version is pinned in `2026/mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in `2026/` once. Any other Rust install of that version or later should work too. If `cargo` isn't on your PATH, prefix commands with `mise exec --`.
+
+```bash
+cd 2026
+cargo run --release -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
+cargo test --release                               # puzzle examples
+cargo run --release -- verify                      # all days against accepted answers
+```
+
+`cargo run` needs your own puzzle input saved as `2026/inputs/<day>.txt`. `verify` also needs accepted answers in `inputs/<day>-answers.txt`, one per line.
+
 ## Development Workflow (2024/2025 pattern)
 
 1. Fetch the puzzle description for the given day
@@ -62,3 +83,12 @@ cd 2024 && npm install && npx ts-node advent.ts <day> <part> [input_file]
 5. Submit the Part 1 answer to unlock Part 2
 6. Implement and test Part 2
 7. Commit with a descriptive message (e.g. `Add Day N Part X solution - brief description`)
+
+## Development Workflow (2026)
+
+1. Save the puzzle input to `inputs/N.txt` and the example to `inputs/N-test.txt` (both stay local)
+2. Write a test for the example in `src/days/dayNN.rs`, then implement Part 1
+3. Submit the Part 1 answer to unlock Part 2, and repeat
+4. Record accepted answers in `inputs/N-answers.txt` and run `cargo run --release -- verify`
+5. Check `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`
+6. Commit only the code, with a message like `Add Day N Part X solution - brief description`
