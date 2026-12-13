@@ -5,6 +5,9 @@
 //!
 //! This one-tile-at-a-time deduction is what the puzzle's examples use. Reasoning about the whole
 //! board at once can pin down more traces, but then the larger example's total no longer matches.
+//!
+//! Part 2 adds one rule: a piece of trace can't connect to itself until it holds every trace. That
+//! settles every tile without guessing, which the puzzle doesn't guarantee, so it is checked.
 
 const UP: u8 = 1;
 const RIGHT: u8 = 2;
@@ -159,6 +162,79 @@ impl Board {
         }
     }
 
+    fn trace_count(&self) -> usize {
+        self.tiles
+            .iter()
+            .filter(|&&tile| tile != Tile::OBSTRUCTION)
+            .count()
+    }
+
+    /// Labels each tile with the piece of trace it belongs to, and gives each piece's size.
+    fn label_pieces(&self) -> (Vec<usize>, Vec<usize>) {
+        const UNLABELLED: usize = usize::MAX;
+        let mut labels = vec![UNLABELLED; self.tiles.len()];
+        let mut sizes = Vec::new();
+        for start in 0..self.tiles.len() {
+            if labels[start] != UNLABELLED {
+                continue;
+            }
+            let label = sizes.len();
+            let mut size = 0;
+            let mut pending = vec![start];
+            labels[start] = label;
+            while let Some(index) = pending.pop() {
+                size += 1;
+                for (side, neighbour, _) in self.neighbours(index) {
+                    let Some(next) = neighbour else { continue };
+                    if self.tiles[index].connected & side != 0 && labels[next] == UNLABELLED {
+                        labels[next] = label;
+                        pending.push(next);
+                    }
+                }
+            }
+            sizes.push(size);
+        }
+        (labels, sizes)
+    }
+
+    /// Blocks every undecided side that would join a piece of trace to itself, unless that piece
+    /// already holds every trace. Returns whether anything changed.
+    fn block_early_loops(&mut self) -> bool {
+        let trace_count = self.trace_count();
+        let (labels, sizes) = self.label_pieces();
+        let mut changed = false;
+        for index in 0..self.tiles.len() {
+            if sizes[labels[index]] == trace_count {
+                continue;
+            }
+            for (side, neighbour, _) in self.neighbours(index) {
+                let tile = &mut self.tiles[index];
+                let undecided = (tile.connected | tile.blocked) & side == 0;
+                if undecided && neighbour.is_some_and(|n| labels[n] == labels[index]) {
+                    tile.blocked |= side;
+                    changed = true;
+                }
+            }
+        }
+        changed
+    }
+
+    /// Deduces every trace, given that together they form a single closed loop.
+    fn repair(&mut self) {
+        self.deduce();
+        while self.block_early_loops() {
+            self.deduce();
+        }
+        let known = self.tiles.iter().filter(|t| t.shape().is_some()).count();
+        assert_eq!(
+            known,
+            self.trace_count(),
+            "some traces can't be deduced without guessing"
+        );
+        let (_, sizes) = self.label_pieces();
+        assert!(sizes.contains(&known), "traces form more than one loop");
+    }
+
     fn print_time(&self) -> usize {
         self.tiles
             .iter()
@@ -177,8 +253,10 @@ pub fn part1(input: &str) -> Option<String> {
     Some(board.print_time().to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let mut board = Board::parse(input);
+    board.repair();
+    Some(board.print_time().to_string())
 }
 
 #[cfg(test)]
@@ -194,13 +272,13 @@ mod tests {
     }
 
     #[track_caller]
-    fn check_deduction(damaged: &str, repaired: &str) {
+    fn check_board(damaged: &str, repaired: &str, solve: fn(&mut Board)) {
         let (Some(damaged), Some(repaired)) = (crate::example(damaged), crate::example(repaired))
         else {
             return;
         };
         let mut board = Board::parse(&damaged);
-        board.deduce();
+        solve(&mut board);
         let shapes: Vec<_> = board.tiles.iter().map(|tile| tile.shape()).collect();
         let expected: Vec<_> = repaired
             .lines()
@@ -227,11 +305,39 @@ mod tests {
 
     #[test]
     fn deduces_small_example() {
-        check_deduction("9-test.txt", "9-4-test.txt");
+        check_board("9-test.txt", "9-4-test.txt", Board::deduce);
     }
 
     #[test]
     fn deduces_large_example() {
-        check_deduction("9-3-test.txt", "9-5-test.txt");
+        check_board("9-3-test.txt", "9-5-test.txt", Board::deduce);
+    }
+
+    #[track_caller]
+    fn check_part2(file: &str, expected: &str) {
+        let Some(input) = crate::example(file) else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some(expected));
+    }
+
+    #[test]
+    fn part2_small_example() {
+        check_part2("9-test.txt", "662985");
+    }
+
+    #[test]
+    fn part2_large_example() {
+        check_part2("9-3-test.txt", "2663193");
+    }
+
+    #[test]
+    fn repairs_small_example() {
+        check_board("9-test.txt", "9-6-test.txt", Board::repair);
+    }
+
+    #[test]
+    fn repairs_large_example() {
+        check_board("9-3-test.txt", "9-7-test.txt", Board::repair);
     }
 }
