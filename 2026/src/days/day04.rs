@@ -10,8 +10,9 @@ pub fn part1(input: &str) -> Option<String> {
     Some(total.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let barcode: String = input.lines().collect();
+    Some(min_instructions(&barcode).to_string())
 }
 
 /// Fewest instructions that reproduce every known color in the barcode.
@@ -55,5 +56,21 @@ mod tests {
         };
         let costs: Vec<usize> = input.lines().map(min_instructions).collect();
         assert_eq!(costs, [3, 2, 5, 4, 1, 1]);
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("4-2-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("16"));
+    }
+
+    #[test]
+    fn part2_example_already_joined() {
+        let Some(input) = crate::example("4-3-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("16"));
     }
 }
