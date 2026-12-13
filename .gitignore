@@ -6,3 +6,9 @@
 
 # Unignore all dirs
 !*/
+
+# Puzzle inputs, examples and text stay local:
+# https://adventofcode.com/about#faq_copying
+**/inputs/*
+!**/inputs/.gitkeep
+2021/**/*input*.txt
