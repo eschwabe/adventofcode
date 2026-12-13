@@ -34,6 +34,7 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings
 
 - Start with a `//! Day N: Title` comment and a line or two on the key insight.
 - Expose `pub fn part1(input: &str) -> Option<String>` and `part2`. `None` means not solved yet.
+  Both are listed in `days/mod.rs`; a day with only one part to solve (day 12) lists just `part1`.
 - Keep parsing separate from solving, and share work between the parts.
 - Input arrives untrimmed: handle the trailing newline, and keep leading spaces if they matter.
 - If the solution relies on something the puzzle doesn't guarantee, say so in a comment.

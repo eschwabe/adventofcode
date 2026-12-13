@@ -9,6 +9,8 @@
 //! every mundane door is in the middle of its wall, and the only ways through a
 //! filled template are via the middle rooms of its sides. The other openings
 //! along the border are dead ends.
+//!
+//! Part 2 has no puzzle of its own: its star only needs every other star.
 
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, VecDeque};
@@ -41,10 +43,6 @@ struct Schematic {
 pub fn part1(input: &str) -> Option<String> {
     let schematic = parse(input)?;
     fewest_steps(&schematic, RECURSIVE_EXPANSIONS).map(|steps| steps.to_string())
-}
-
-pub fn part2(_input: &str) -> Option<String> {
-    None
 }
 
 /// Read the schematic, or `None` if it isn't a set of equally sized square rooms.

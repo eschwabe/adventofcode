@@ -1,7 +1,7 @@
 use std::process::ExitCode;
 use std::time::Instant;
 
-use advent::days::{DAYS, Solver};
+use advent::days::DAYS;
 use advent::input_path;
 
 const USAGE: &str = "Usage: advent <day> <part> [input_file]\n       advent verify";
@@ -30,11 +30,14 @@ fn run(day: &str, part: &str, file: Option<&str>) -> Result<(), String> {
         .checked_sub(1)
         .and_then(|index| DAYS.get(index))
         .ok_or_else(|| format!("Day {day} not implemented yet"))?;
-    let solve: Solver = match part {
-        "1" => parts[0],
-        "2" => parts[1],
+    let index = match part {
+        "1" => 0,
+        "2" => 1,
         _ => return Err(USAGE.to_string()),
     };
+    let solve = parts
+        .get(index)
+        .ok_or_else(|| format!("Day {day} has no part {part} to solve"))?;
     let path = file.map_or_else(|| input_path(&format!("{day}.txt")), Into::into);
     let input =
         std::fs::read_to_string(&path).map_err(|e| format!("Error: {}: {e}", path.display()))?;
