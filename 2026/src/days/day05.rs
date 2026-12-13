@@ -5,6 +5,9 @@
 
 use std::collections::HashSet;
 
+/// Largest value that fits on the four-digit screen in part 2.
+const MAX_DISPLAY: u64 = 9999;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Button {
     Append(String),
@@ -59,7 +62,8 @@ fn parse_button(token: &str) -> Button {
 }
 
 /// Every value reachable from 0 in at most `max_presses` presses, including 0 itself.
-fn reachable(buttons: &[Button], max_presses: usize) -> HashSet<u64> {
+/// A press that would show more than `max_value` does nothing.
+fn reachable(buttons: &[Button], max_presses: usize, max_value: u64) -> HashSet<u64> {
     let mut seen = HashSet::from([0]);
     let mut frontier = vec![0];
     for _ in 0..max_presses {
@@ -67,10 +71,13 @@ fn reachable(buttons: &[Button], max_presses: usize) -> HashSet<u64> {
         for &value in &frontier {
             for button in buttons {
                 let result = button.press(value);
-                if seen.insert(result) {
+                if result <= max_value && seen.insert(result) {
                     next.push(result);
                 }
             }
+        }
+        if next.is_empty() {
+            break;
         }
         frontier = next;
     }
@@ -78,12 +85,15 @@ fn reachable(buttons: &[Button], max_presses: usize) -> HashSet<u64> {
 }
 
 pub fn part1(input: &str) -> Option<String> {
-    let sum: u64 = reachable(&parse(input), 3).iter().sum();
+    let sum: u64 = reachable(&parse(input), 3, u64::MAX).iter().sum();
     Some(sum.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let sum: u64 = reachable(&parse(input), usize::MAX, MAX_DISPLAY)
+        .iter()
+        .sum();
+    Some(sum.to_string())
 }
 
 #[cfg(test)]
@@ -140,7 +150,7 @@ mod tests {
             .lines()
             .map(|line| line.split_once(':').unwrap().0.parse().unwrap())
             .collect();
-        assert_eq!(reachable(&parse(&input), 3), expected);
+        assert_eq!(reachable(&parse(&input), 3, u64::MAX), expected);
     }
 
     #[test]
@@ -149,5 +159,22 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("4268"));
+    }
+
+    #[test]
+    fn press_exceeding_four_digits_does_nothing() {
+        let buttons = [Button::Append("4096".to_string()), Button::Multiply(2)];
+        assert_eq!(
+            reachable(&buttons, usize::MAX, MAX_DISPLAY),
+            HashSet::from([0, 4096, 8192])
+        );
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("5-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("35332647"));
     }
 }
