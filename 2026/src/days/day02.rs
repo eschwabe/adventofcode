@@ -26,43 +26,52 @@ fn distance(from: usize, to: usize) -> usize {
     }
 }
 
-pub fn part1(input: &str) -> Option<String> {
-    let mut position = 0; // the robot starts at red
+/// Total distance traveled when starting at red and following the program.
+fn total_distance(program: &[usize]) -> usize {
+    let mut position = 0;
     let mut total = 0;
-    for target in parse(input) {
+    for &target in program {
         total += distance(position, target);
         position = target;
     }
-    Some(total.to_string())
+    total
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part1(input: &str) -> Option<String> {
+    Some(total_distance(&parse(input)).to_string())
+}
+
+/// The furthest move is always to the same color, then to the one just before
+/// it in the pattern, and so on. Starting at red, that uses up each color in
+/// turn going backwards: r, v, b, g, y, o.
+pub fn part2(input: &str) -> Option<String> {
+    let mut program = parse(input);
+    program.sort_by_key(|&color| (COLORS.len() - color) % COLORS.len());
+    Some(total_distance(&program).to_string())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// The example programs appear only inline in the puzzle's prose, so read
-    /// them from the local puzzle text: each follows "program" or "program of".
-    fn example_programs(puzzle: &str) -> Vec<&str> {
-        puzzle
-            .split("program ")
-            .filter_map(|text| {
-                let quoted = text.strip_prefix("of ").unwrap_or(text).strip_prefix('`')?;
-                quoted.split('`').next()
-            })
-            .collect()
+    /// Solve each line of an example file as a separate program.
+    fn solve_lines(input: &str, solve: fn(&str) -> Option<String>) -> Vec<String> {
+        input.lines().filter_map(solve).collect()
     }
 
     #[test]
     fn part1_examples() {
-        let Some(puzzle) = crate::example("2-puzzle.md") else {
+        let Some(input) = crate::example("2-test.txt") else {
             return;
         };
-        let distances: Vec<_> = example_programs(&puzzle).into_iter().map(part1).collect();
-        let expected = ["16", "11", "30", "35"].map(|d| Some(d.to_string()));
-        assert_eq!(distances, expected);
+        assert_eq!(solve_lines(&input, part1), ["16", "11", "30", "35"]);
+    }
+
+    #[test]
+    fn part2_examples() {
+        let Some(input) = crate::example("2-2-test.txt") else {
+            return;
+        };
+        assert_eq!(solve_lines(&input, part2), ["32", "33", "55", "103"]);
     }
 }
