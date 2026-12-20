@@ -5,17 +5,19 @@
 //! 177,000 recipes.
 
 const TEASPOONS: i64 = 100;
+const MEAL_CALORIES: i64 = 500;
 
 /// Capacity, durability, flavor, texture and calories, in input order.
 type Properties = [i64; 5];
 
 pub fn part1(input: &str) -> Option<String> {
-    let best = best_score(&parse(input)?, TEASPOONS, [0; 5])?;
+    let best = best_score(&parse(input)?, TEASPOONS, [0; 5], None)?;
     Some(best.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let best = best_score(&parse(input)?, TEASPOONS, [0; 5], Some(MEAL_CALORIES))?;
+    Some(best.to_string())
 }
 
 fn parse(input: &str) -> Option<Vec<Properties>> {
@@ -32,14 +34,25 @@ fn parse_ingredient(line: &str) -> Option<Properties> {
 }
 
 /// Best score from adding exactly `teaspoons` of `ingredients` to a cookie
-/// that already has `totals`, or `None` if there are no ingredients.
-fn best_score(ingredients: &[Properties], teaspoons: i64, totals: Properties) -> Option<i64> {
+/// that already has `totals`. If `calories` is given, only cookies with exactly
+/// that many count. `None` if no cookie qualifies.
+fn best_score(
+    ingredients: &[Properties],
+    teaspoons: i64,
+    totals: Properties,
+    calories: Option<i64>,
+) -> Option<i64> {
     let (ingredient, rest) = ingredients.split_first()?;
     if rest.is_empty() {
-        return Some(score(&add(totals, ingredient, teaspoons)));
+        let [scored @ .., total_calories] = add(totals, ingredient, teaspoons);
+        let qualifies = calories.is_none_or(|wanted| wanted == total_calories);
+        return qualifies.then(|| score(scored));
     }
     (0..=teaspoons)
-        .filter_map(|amount| best_score(rest, teaspoons - amount, add(totals, ingredient, amount)))
+        .filter_map(|amount| {
+            let totals = add(totals, ingredient, amount);
+            best_score(rest, teaspoons - amount, totals, calories)
+        })
         .max()
 }
 
@@ -47,9 +60,9 @@ fn add(totals: Properties, ingredient: &Properties, amount: i64) -> Properties {
     std::array::from_fn(|i| totals[i] + amount * ingredient[i])
 }
 
-/// Product of everything except calories, counting negative totals as zero.
-fn score([scored @ .., _calories]: &Properties) -> i64 {
-    scored.iter().map(|&total| total.max(0)).product()
+/// Product of the scored totals, counting negative ones as zero.
+fn score(totals: [i64; 4]) -> i64 {
+    totals.iter().map(|&total| total.max(0)).product()
 }
 
 #[cfg(test)]
@@ -62,5 +75,13 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("62842880"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("15-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("57600000"));
     }
 }
