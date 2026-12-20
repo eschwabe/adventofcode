@@ -7,8 +7,8 @@ pub fn part1(input: &str) -> Option<String> {
     Some(length_after(parse(input)?, 40).to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    Some(length_after(parse(input)?, 50).to_string())
 }
 
 fn parse(input: &str) -> Option<String> {
