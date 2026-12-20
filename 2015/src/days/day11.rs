@@ -6,12 +6,12 @@
 type Password = [u8; 8];
 
 pub fn part1(input: &str) -> Option<String> {
-    let password = next_valid(parse(input)?)?;
-    Some(password.iter().copied().map(char::from).collect())
+    next_valid(parse(input)?).map(to_text)
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+/// The password after the one from part 1.
+pub fn part2(input: &str) -> Option<String> {
+    next_valid(parse(input)?).and_then(next_valid).map(to_text)
 }
 
 fn parse(input: &str) -> Option<Password> {
@@ -20,6 +20,10 @@ fn parse(input: &str) -> Option<Password> {
         .iter()
         .all(u8::is_ascii_lowercase)
         .then_some(password)
+}
+
+fn to_text(password: Password) -> String {
+    password.into_iter().map(char::from).collect()
 }
 
 /// The first valid password after this one, or `None` if there are none left.
