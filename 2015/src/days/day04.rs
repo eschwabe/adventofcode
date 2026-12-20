@@ -15,8 +15,8 @@ pub fn part1(input: &str) -> Option<String> {
     Some(mine(parse(input)?, 5)?.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    Some(mine(parse(input)?, 6)?.to_string())
 }
 
 /// The secret key: a single non-empty word.
