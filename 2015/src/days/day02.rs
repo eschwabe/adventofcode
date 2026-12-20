@@ -7,8 +7,9 @@ pub fn part1(input: &str) -> Option<String> {
     Some(boxes.iter().map(wrapping_paper).sum::<u64>().to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let boxes = parse(input)?;
+    Some(boxes.iter().map(ribbon).sum::<u64>().to_string())
 }
 
 /// Dimensions of a box, smallest first.
@@ -30,6 +31,11 @@ fn wrapping_paper(&[a, b, c]: &Dimensions) -> u64 {
     2 * (a * b + b * c + c * a) + a * b
 }
 
+/// Perimeter of the smallest side plus the volume for the bow.
+fn ribbon(&[a, b, c]: &Dimensions) -> u64 {
+    2 * (a + b) + a * b * c
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -48,5 +54,10 @@ mod tests {
     #[test]
     fn part1_examples() {
         check_examples("2-test.txt", part1);
+    }
+
+    #[test]
+    fn part2_examples() {
+        check_examples("2-2-test.txt", part2);
     }
 }
