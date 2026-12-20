@@ -96,8 +96,13 @@ pub fn part1(input: &str) -> Option<String> {
         .map(|cost| cost.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let boss = parse(input)?;
+    loadouts()
+        .filter(|&loadout| !Fighter::player(loadout).beats(&boss))
+        .map(|loadout| loadout.cost)
+        .max()
+        .map(|cost| cost.to_string())
 }
 
 /// Read the stats by label, so their order doesn't matter.
