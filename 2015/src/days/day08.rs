@@ -1,14 +1,14 @@
 //! Day 8: Matchsticks
 //!
-//! The strings never need building: each escape sequence shrinks by a fixed
-//! number of characters, so it is enough to add up the differences.
+//! The strings never need building: decoding or encoding changes the length by a
+//! fixed amount per special character, so it is enough to add up the differences.
 
 pub fn part1(input: &str) -> Option<String> {
     total(input, decoding_savings)
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    total(input, |contents| Some(encoding_growth(contents)))
 }
 
 /// Sums `difference` over the contents of every literal in the list.
@@ -51,6 +51,12 @@ fn decoding_savings(contents: &str) -> Option<usize> {
     Some(savings)
 }
 
+/// How many characters longer a literal gets when it is itself encoded.
+fn encoding_growth(contents: &str) -> usize {
+    // The two original quotes each gain a backslash, and two new quotes go around them.
+    4 + contents.matches(['\\', '"']).count()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -61,6 +67,14 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("12"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("8-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("19"));
     }
 
     #[test]
