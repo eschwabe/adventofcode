@@ -126,13 +126,17 @@ fn start_effect(timer: &mut u32, turns: u32) -> Option<()> {
 }
 
 pub fn part1(input: &str) -> Option<String> {
-    let boss = parse(input)?;
-    let start = State::new(PLAYER_HIT_POINTS, PLAYER_MANA, boss.hit_points);
-    least_mana_to_win(start, boss.damage).map(|mana| mana.to_string())
+    solve(input, 0)
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    solve(input, 1)
+}
+
+fn solve(input: &str, turn_penalty: u32) -> Option<String> {
+    let boss = parse(input)?;
+    let start = State::new(PLAYER_HIT_POINTS, PLAYER_MANA, boss.hit_points);
+    least_mana_to_win(start, boss.damage, turn_penalty).map(|mana| mana.to_string())
 }
 
 /// Read the stats by label, so their order doesn't matter.
@@ -149,14 +153,21 @@ fn parse(input: &str) -> Option<Boss> {
     })
 }
 
+/// The player loses `turn_penalty` hit points at the start of each of their turns,
+/// before any effects apply.
+///
 /// The search always ends: only Drain restores hit points, and it wears the boss
 /// down too, so no fight lasts forever.
-fn least_mana_to_win(start: State, boss_damage: u32) -> Option<u32> {
+fn least_mana_to_win(start: State, boss_damage: u32, turn_penalty: u32) -> Option<u32> {
     let mut queue = BinaryHeap::from([Reverse((0, start))]);
     let mut seen = HashSet::new();
 
-    while let Some(Reverse((spent, state))) = queue.pop() {
+    while let Some(Reverse((spent, mut state))) = queue.pop() {
         if !seen.insert(state) {
+            continue;
+        }
+        state.hit_points = state.hit_points.saturating_sub(turn_penalty);
+        if state.hit_points == 0 {
             continue;
         }
         // States come out cheapest first, so the first win is the best one.
@@ -241,7 +252,7 @@ mod tests {
         };
         let (start, spent) = replay(&log);
         // No cheaper set of spells does enough damage in time.
-        assert_eq!(least_mana_to_win(start, BOSS_DAMAGE), Some(spent));
+        assert_eq!(least_mana_to_win(start, BOSS_DAMAGE, 0), Some(spent));
     }
 
     #[test]
@@ -250,7 +261,7 @@ mod tests {
             return;
         };
         let (start, spent) = replay(&log);
-        assert!(least_mana_to_win(start, BOSS_DAMAGE).is_some_and(|least| least <= spent));
+        assert!(least_mana_to_win(start, BOSS_DAMAGE, 0).is_some_and(|least| least <= spent));
     }
 
     #[test]
@@ -263,7 +274,16 @@ mod tests {
     }
 
     #[test]
+    fn turn_penalty_kills_before_effects_apply() {
+        // Poison is about to finish the boss, if the player lives to see it.
+        let mut state = State::new(1, 0, POISON_DAMAGE);
+        state.poison = 1;
+        assert_eq!(least_mana_to_win(state, BOSS_DAMAGE, 0), Some(0));
+        assert_eq!(least_mana_to_win(state, BOSS_DAMAGE, 1), None);
+    }
+
+    #[test]
     fn no_win_without_mana() {
-        assert_eq!(least_mana_to_win(State::new(50, 52, 1), 1), None);
+        assert_eq!(least_mana_to_win(State::new(50, 52, 1), 1, 0), None);
     }
 }
