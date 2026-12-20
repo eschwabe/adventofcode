@@ -8,8 +8,8 @@ pub fn part1(input: &str) -> Option<String> {
     Some(best_entanglement(parse(input)?, 3)?.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    Some(best_entanglement(parse(input)?, 4)?.to_string())
 }
 
 fn parse(input: &str) -> Option<Vec<u64>> {
@@ -114,6 +114,14 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("99"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("24-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("44"));
     }
 
     #[test]
