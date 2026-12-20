@@ -2,6 +2,7 @@
 //!
 //! Each reindeer repeats a fly-then-rest cycle, so its distance at any time
 //! follows directly from the number of whole cycles plus the partial one.
+//! Part 2 compares those distances after every second to award the points.
 
 const RACE_SECONDS: u64 = 2503;
 
@@ -9,8 +10,8 @@ pub fn part1(input: &str) -> Option<String> {
     winning_distance(&parse(input)?, RACE_SECONDS).map(|distance| distance.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    winning_points(&parse(input)?, RACE_SECONDS).map(|points| points.to_string())
 }
 
 struct Reindeer {
@@ -49,6 +50,20 @@ fn winning_distance(herd: &[Reindeer], seconds: u64) -> Option<u64> {
     herd.iter().map(|r| r.distance_after(seconds)).max()
 }
 
+/// Every reindeer tied for the lead at the end of a second earns a point.
+fn winning_points(herd: &[Reindeer], seconds: u64) -> Option<u64> {
+    let mut points = vec![0; herd.len()];
+    for second in 1..=seconds {
+        let lead = winning_distance(herd, second)?;
+        for (score, reindeer) in points.iter_mut().zip(herd) {
+            if reindeer.distance_after(second) == lead {
+                *score += 1;
+            }
+        }
+    }
+    points.into_iter().max()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -60,5 +75,14 @@ mod tests {
         };
         let herd = parse(&input).unwrap();
         assert_eq!(winning_distance(&herd, 1000), Some(1120));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("14-test.txt") else {
+            return;
+        };
+        let herd = parse(&input).unwrap();
+        assert_eq!(winning_points(&herd, 1000), Some(689));
     }
 }
