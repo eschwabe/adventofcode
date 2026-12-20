@@ -1,6 +1,7 @@
 //! Day 3: Perfectly Spherical Houses in a Vacuum
 //!
 //! Walk the moves and collect every position in a set; its size is the answer.
+//! Two walkers taking turns are two independent walks over alternate moves.
 
 use std::collections::HashSet;
 
@@ -12,8 +13,12 @@ pub fn part1(input: &str) -> Option<String> {
     Some(houses.len().to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let moves = parse(input)?;
+    let santa = visited(moves.iter().step_by(2));
+    let robo_santa = visited(moves.iter().skip(1).step_by(2));
+    let houses: HashSet<Position> = santa.chain(robo_santa).collect();
+    Some(houses.len().to_string())
 }
 
 /// Each move as an (east, north) step.
@@ -60,5 +65,10 @@ mod tests {
     #[test]
     fn part1_examples() {
         check(part1, "3-test.txt");
+    }
+
+    #[test]
+    fn part2_examples() {
+        check(part2, "3-2-test.txt");
     }
 }
