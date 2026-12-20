@@ -6,6 +6,7 @@ Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning 
 
 ```
 adventofcode/
+├── 2015/   # Rust solutions (one file per day)
 ├── 2018/   # Python solutions
 ├── 2021/   # Go solutions
 ├── 2024/   # TypeScript solutions (single-file)
@@ -15,6 +16,10 @@ adventofcode/
 ```
 
 ## Year-by-Year Breakdown
+
+### 2015 — Rust
+- Same layout and runner as 2026, with `day01.rs` through `day25.rs`
+- Conventions are documented in [agent.md](2015/agent.md)
 
 ### 2018 — Python
 - One folder per day (`day1`, `day2`, `day3`)
@@ -61,18 +66,18 @@ cd 2021/day1 && go run day1.go
 cd 2024 && npm install && npx ts-node advent.ts <day> <part> [input_file]
 ```
 
-**Rust (2026):**
+**Rust (2015, 2026):**
 
-The Rust version is pinned in `2026/mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in `2026/` once. Any other Rust install of that version or later should work too. If `cargo` isn't on your PATH, prefix commands with `mise exec --`.
+The Rust version is pinned in each year's `mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in that year's folder once. Any other Rust install of that version or later should work too. If `cargo` isn't on your PATH, prefix commands with `mise exec --`.
 
 ```bash
-cd 2026
+cd 2026   # or 2015
 cargo run --release -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
 cargo test --release                               # puzzle examples
 cargo run --release -- verify                      # all days against accepted answers
 ```
 
-`cargo run` needs your own puzzle input saved as `2026/inputs/<day>.txt`. `verify` also needs accepted answers in `inputs/<day>-answers.txt`, one per line.
+`cargo run` needs your own puzzle input saved as `inputs/<day>.txt` in that year's folder. `verify` also needs accepted answers in `inputs/<day>-answers.txt`, one per line.
 
 ## Development Workflow (2024/2025 pattern)
 
@@ -84,7 +89,7 @@ cargo run --release -- verify                      # all days against accepted a
 6. Implement and test Part 2
 7. Commit with a descriptive message (e.g. `Add Day N Part X solution - brief description`)
 
-## Development Workflow (2026)
+## Development Workflow (2015, 2026)
 
 1. Save the puzzle input to `inputs/N.txt` and the example to `inputs/N-test.txt` (both stay local)
 2. Write a test for the example in `src/days/dayNN.rs`, then implement Part 1
