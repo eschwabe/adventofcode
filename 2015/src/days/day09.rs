@@ -13,8 +13,9 @@ pub fn part1(input: &str) -> Option<String> {
     Some(lengths.iter().min()?.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let lengths = route_lengths(&parse(input)?);
+    Some(lengths.iter().max()?.to_string())
 }
 
 /// Parse `A to B = distance` lines, or `None` if any pair of locations is missing.
@@ -96,5 +97,13 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("605"));
+    }
+
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("9-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("982"));
     }
 }
