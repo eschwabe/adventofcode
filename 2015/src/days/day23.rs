@@ -8,8 +8,9 @@ pub fn part1(input: &str) -> Option<String> {
     Some(b.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let [_, b] = run(&parse(input)?, [1, 0])?;
+    Some(b.to_string())
 }
 
 /// Register values, indexed by `Register`.
@@ -112,6 +113,8 @@ mod tests {
         };
         let program = parse(&input).expect("example should parse");
         assert_eq!(run(&program, [0, 0]), Some([2, 0]));
+        // Starting at 1 means the jump isn't taken.
+        assert_eq!(run(&program, [1, 0]), Some([7, 0]));
         assert_eq!(part1(&input).as_deref(), Some("0"));
     }
 }
