@@ -10,8 +10,11 @@ pub fn part1(input: &str) -> Option<String> {
     Some(signal(&circuit, "a")?.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let mut circuit = parse(input)?;
+    let first = signal(&circuit, "a")?;
+    circuit.insert("b", Gate::Direct(Source::Value(first)));
+    Some(signal(&circuit, "a")?.to_string())
 }
 
 type Circuit<'a> = HashMap<&'a str, Gate<'a>>;
@@ -118,6 +121,13 @@ mod tests {
             let (wire, value) = line.split_once(' ').unwrap();
             assert_eq!(signal(&circuit, wire), value.parse().ok(), "wire {wire}");
         }
+    }
+
+    #[test]
+    fn part2_feeds_a_back_into_b() {
+        let circuit = "5 -> b\nb LSHIFT 1 -> a\n";
+        assert_eq!(part1(circuit).as_deref(), Some("10"));
+        assert_eq!(part2(circuit).as_deref(), Some("20"));
     }
 
     #[test]
