@@ -27,8 +27,13 @@ pub fn part1(input: &str) -> Option<String> {
     Some(lit.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let brightness = total_light(&parse(input)?, |action, light| match action {
+        Action::TurnOn => light + 1,
+        Action::TurnOff => light.saturating_sub(1),
+        Action::Toggle => light + 2,
+    });
+    Some(brightness.to_string())
 }
 
 fn parse(input: &str) -> Option<Vec<Instruction>> {
@@ -77,11 +82,20 @@ fn total_light(instructions: &[Instruction], apply: impl Fn(Action, u32) -> u32)
 mod tests {
     use super::*;
 
-    /// Each example line is an instruction, then the total after following
-    /// every instruction up to and including that one.
     #[test]
     fn part1_example() {
-        let Some(examples) = crate::example("6-test.txt") else {
+        check_running_totals("6-test.txt", part1);
+    }
+
+    #[test]
+    fn part2_example() {
+        check_running_totals("6-2-test.txt", part2);
+    }
+
+    /// Each example line is an instruction, then the total after following
+    /// every instruction up to and including that one.
+    fn check_running_totals(name: &str, solve: fn(&str) -> Option<String>) {
+        let Some(examples) = crate::example(name) else {
             return;
         };
         let mut instructions = String::new();
@@ -89,7 +103,7 @@ mod tests {
             let (instruction, expected) = line.rsplit_once(' ').unwrap();
             instructions += instruction;
             instructions += "\n";
-            assert_eq!(part1(&instructions).as_deref(), Some(expected), "{line}");
+            assert_eq!(solve(&instructions).as_deref(), Some(expected), "{line}");
         }
     }
 }
