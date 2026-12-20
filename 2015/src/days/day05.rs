@@ -7,8 +7,8 @@ pub fn part1(input: &str) -> Option<String> {
     count_nice(input, is_nice)
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    count_nice(input, is_nicer)
 }
 
 fn count_nice(input: &str, rule: fn(&[u8]) -> bool) -> Option<String> {
@@ -38,6 +38,17 @@ fn is_nice(string: &[u8]) -> bool {
     vowels >= 3 && has_double && !has_forbidden
 }
 
+/// Part 2: a pair that appears again without overlapping, and a letter that
+/// repeats with exactly one letter between.
+fn is_nicer(string: &[u8]) -> bool {
+    let has_repeated_pair = string.windows(2).enumerate().any(|(i, pair)| {
+        // Searching from just past the pair rules out overlaps.
+        string[i + 2..].windows(2).any(|later| later == pair)
+    });
+    let has_sandwich = string.windows(3).any(|triple| triple[0] == triple[2]);
+    has_repeated_pair && has_sandwich
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -61,5 +72,10 @@ mod tests {
     #[test]
     fn part1_examples() {
         check_examples("5-test.txt", part1);
+    }
+
+    #[test]
+    fn part2_examples() {
+        check_examples("5-2-test.txt", part2);
     }
 }
