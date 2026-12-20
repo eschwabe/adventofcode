@@ -15,8 +15,10 @@ pub fn part1(input: &str) -> Option<String> {
     Some(best_seating(&happiness)?.to_string())
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    let mut happiness = parse(input)?;
+    add_neutral_guest(&mut happiness);
+    Some(best_seating(&happiness)?.to_string())
 }
 
 /// Parse one opinion per line, or `None` if any guest's opinion of another is missing.
@@ -52,6 +54,14 @@ fn parse(input: &str) -> Option<Happiness> {
         .collect()
 }
 
+/// Add a guest who makes no difference to anyone they sit next to.
+fn add_neutral_guest(happiness: &mut Happiness) {
+    for row in happiness.iter_mut() {
+        row.push(0);
+    }
+    happiness.push(vec![0; happiness.len() + 1]);
+}
+
 /// Greatest total change in happiness around the table, or `None` without guests.
 fn best_seating(happiness: &Happiness) -> Option<i32> {
     let mut unseated: Vec<usize> = (1..happiness.len()).collect();
@@ -85,5 +95,15 @@ mod tests {
             return;
         };
         assert_eq!(part1(&input).as_deref(), Some("330"));
+    }
+
+    /// The puzzle gives no answer for this one. The neutral guest replaces one
+    /// pair of neighbours, and by hand the best line of four guests scores 286.
+    #[test]
+    fn part2_example() {
+        let Some(input) = crate::example("13-test.txt") else {
+            return;
+        };
+        assert_eq!(part2(&input).as_deref(), Some("286"));
     }
 }
