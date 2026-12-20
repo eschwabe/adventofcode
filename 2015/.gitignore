@@ -1,0 +1,7 @@
+# Build output
+target/
+
+# Puzzle inputs, examples, text and answers stay local:
+# https://adventofcode.com/2015/about#faq_copying
+inputs/*
+!inputs/.gitkeep
