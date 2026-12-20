@@ -7,8 +7,12 @@ pub fn part1(input: &str) -> Option<String> {
     find_sue(input, |_, remembered, reading| remembered == reading)
 }
 
-pub fn part2(_input: &str) -> Option<String> {
-    None
+pub fn part2(input: &str) -> Option<String> {
+    find_sue(input, |compound, remembered, reading| match compound {
+        "cats" | "trees" => remembered > reading,
+        "pomeranians" | "goldfish" => remembered < reading,
+        _ => remembered == reading,
+    })
 }
 
 struct Sue<'a> {
@@ -81,6 +85,13 @@ mod tests {
     fn part1_needs_exact_counts() {
         let input = "Sue 1: cars: 2, akitas: 1\nSue 2: cars: 2, akitas: 0\nSue 3: cats: 8\n";
         assert_eq!(part1(input).as_deref(), Some("2"));
+    }
+
+    #[test]
+    fn part2_treats_some_readings_as_bounds() {
+        let input = "Sue 1: cats: 7, cars: 2\nSue 2: goldfish: 5\nSue 3: trees: 4, pomeranians: 2\n\
+                     Sue 4: trees: 4, cars: 3\n";
+        assert_eq!(part2(input).as_deref(), Some("3"));
     }
 
     #[test]
