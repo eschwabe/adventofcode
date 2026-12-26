@@ -10,19 +10,21 @@ Guidance for coding agents working in this repository.
 | --- | --- | --- | --- |
 | 2015, 2026 | Rust, standard library only | `src/days/dayNN.rs` | `AGENTS.md` in each folder |
 | 2025 | TypeScript | all days in `advent.ts` | `2025/AGENTS.md` |
-| 2024 | TypeScript | all days in `advent.ts` | same pattern as 2025 |
+| 2024 | TypeScript | all days in `advent.ts` | see below |
 | 2021 | Go | `dayN/dayN.go`, no `go.mod` | none |
 | 2018 | Python 3 | `dayN/dayN.py` | none |
 
 Read the year's own guide before changing it.
+
+The 2024 runner differs from 2025. Run a day with `npx ts-node advent.ts inputs/1.txt 1.1` (input file, then day and part), and add new days to `functionMap`.
 
 ## Checks
 
 CI runs these on every pull request:
 
 ```bash
-cd 2026 && cargo test --release && cargo fmt --check && cargo clippy --all-targets -- -D warnings   # also 2015
-cd 2025 && npm ci && npx tsc --noEmit                                                               # also 2024
+(cd 2026 && cargo test --release && cargo fmt --check && cargo clippy --all-targets -- -D warnings)   # also 2015
+(cd 2025 && npm ci && npx tsc --noEmit)   # also 2024
 for f in 2021/*/*.go; do go vet "$f"; done
 python3 -m compileall -q 2018
 ```

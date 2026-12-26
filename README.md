@@ -53,7 +53,7 @@ adventofcode/
 
 **Python (2018):**
 ```bash
-python3 2018/day1/day1.py
+cd 2018/day1 && python3 day1.py   # reads your own day1-input.txt from the same folder
 ```
 
 **Go (2021):**
@@ -63,7 +63,8 @@ cd 2021/day1 && go run day1.go < input.txt   # your own puzzle input
 
 **TypeScript (2024, 2025):**
 ```bash
-cd 2024 && npm install && npx ts-node advent.ts <day> <part> [input_file]
+cd 2024 && npm install && npx ts-node advent.ts <input_file> <day>.<part>
+cd 2025 && npm install && npx ts-node advent.ts <day> <part> [input_file]
 ```
 
 **Rust (2015, 2026):**

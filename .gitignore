@@ -13,6 +13,7 @@
 # https://adventofcode.com/about#faq_copying
 **/inputs/*
 !**/inputs/.gitkeep
+2018/**/*input*.txt
 2021/**/*input*.txt
 
 # Installed packages and bytecode
