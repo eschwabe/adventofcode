@@ -1,0 +1,37 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repository.
+
+## Overview
+
+[Advent of Code](https://adventofcode.com/) solutions, one folder per year. Each year is a separate project in its own language, and there is no shared code or build.
+
+| Year | Language | Layout | Guide |
+| --- | --- | --- | --- |
+| 2015, 2026 | Rust, standard library only | `src/days/dayNN.rs` | `AGENTS.md` in each folder |
+| 2025 | TypeScript | all days in `advent.ts` | `2025/AGENTS.md` |
+| 2024 | TypeScript | all days in `advent.ts` | same pattern as 2025 |
+| 2021 | Go | `dayN/dayN.go`, no `go.mod` | none |
+| 2018 | Python 3 | `dayN/dayN.py` | none |
+
+Read the year's own guide before changing it.
+
+## Checks
+
+CI runs these on every pull request:
+
+```bash
+cd 2026 && cargo test --release && cargo fmt --check && cargo clippy --all-targets -- -D warnings   # also 2015
+cd 2025 && npm ci && npx tsc --noEmit                                                               # also 2024
+for f in 2021/*/*.go; do go vet "$f"; done
+python3 -m compileall -q 2018
+```
+
+Only the Rust years have tests. Tests that need a missing puzzle file are skipped.
+
+## Rules
+
+- Never commit puzzle text, examples, inputs or answers. Advent of Code [asks people not to share them](https://adventofcode.com/about#faq_copying). `.gitignore` covers the usual file names.
+- `.gitignore` starts by ignoring everything and then allows files that have an extension, so a new file without one needs `git add -f` or its own exception.
+- Commit messages look like `Add Day N Part X solution - brief description`.
+- Changes to `master` go through a pull request.

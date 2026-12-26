@@ -19,7 +19,7 @@ adventofcode/
 
 ### 2015 — Rust
 - Same layout and runner as 2026, with `day01.rs` through `day25.rs`
-- Conventions are documented in [agent.md](2015/agent.md)
+- Conventions are documented in [AGENTS.md](2015/AGENTS.md)
 
 ### 2018 — Python
 - One folder per day (`day1`, `day2`, `day3`)
@@ -27,7 +27,7 @@ adventofcode/
 
 ### 2021 — Go
 - One folder per day (`day1` through `day10`)
-- Each folder contains a `.go` file with the solution and an `input.txt` with puzzle input
+- Each folder contains a `.go` file with the solution. It reads puzzle input from standard input
 
 ### 2024 — TypeScript
 - Consolidated into a single `advent.ts` file containing all daily solutions
@@ -36,7 +36,7 @@ adventofcode/
 
 ### 2025 — TypeScript
 - Same consolidated pattern as 2024: single `advent.ts` file
-- Follows a documented convention in [agent.md](2025/agent.md):
+- Follows a documented convention in [AGENTS.md](2025/AGENTS.md):
   - Per-day functions: `day_N_parser`, `day_N_1`, `day_N_2`
   - Run via `npx ts-node advent.ts <day> <part> [input_file]`
   - Inputs in `inputs/N.txt`, test variants as `inputs/N-test.txt`
@@ -44,7 +44,7 @@ adventofcode/
 
 ### 2026 — Rust
 - One Cargo project, standard library only, with a file per day in `src/days/` (`day01.rs` through `day12.rs`)
-- Conventions are documented in [agent.md](2026/agent.md):
+- Conventions are documented in [AGENTS.md](2026/AGENTS.md):
   - Each day exposes `part1` and `part2`, with tests for the puzzle's examples in the same file
   - A `verify` command runs every day and compares the results with the accepted answers
 - Puzzle inputs, examples and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying). Tests that need a missing file are skipped with a note.
@@ -58,7 +58,7 @@ python3 2018/day1/day1.py
 
 **Go (2021):**
 ```bash
-cd 2021/day1 && go run day1.go
+cd 2021/day1 && go run day1.go < input.txt   # your own puzzle input
 ```
 
 **TypeScript (2024, 2025):**
@@ -97,3 +97,11 @@ cargo run --release -- verify                      # all days against accepted a
 4. Record accepted answers in `inputs/N-answers.txt` and run `cargo run --release -- verify`
 5. Check `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`
 6. Commit only the code, with a message like `Add Day N Part X solution - brief description`
+
+## CI
+
+Pull requests run the Rust tests, `cargo fmt` and `clippy`, a TypeScript type check, `go vet`, and a Python syntax check.
+
+## License
+
+[MIT](LICENSE) for the solutions. Puzzle text and inputs belong to Advent of Code and are not included.
