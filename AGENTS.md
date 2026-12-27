@@ -29,7 +29,7 @@ for f in 2021/*/*.go; do go vet "$f"; done
 python3 -m compileall -q 2018
 ```
 
-Only the Rust years have tests. Tests that need a missing puzzle file are skipped.
+Only the Rust years have tests. Tests that need a missing puzzle file are skipped, so CI relies on the made-up examples in each year's `tests/`.
 
 ## Rules
 

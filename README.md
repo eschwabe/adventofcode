@@ -74,7 +74,7 @@ The Rust version is pinned in each year's `mise.toml`. With [mise](https://mise.
 ```bash
 cd 2026   # or 2015
 cargo run --release -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
-cargo test --release                               # puzzle examples
+cargo test --release                               # made-up examples, plus the puzzles' own if present
 cargo run --release -- verify                      # all days against accepted answers
 ```
 

@@ -12,6 +12,8 @@ Solutions are in Rust, standard library only. Ask before adding a crate.
 │   ├── N-test.txt        example (N-2-test.txt, N-3-test.txt for further ones)
 │   ├── N-puzzle.md       puzzle text
 │   └── N-answers.txt     accepted answers, one per line
+├── tests/
+│   └── made_up_examples.rs   # both parts of each day, always run
 └── src/
     ├── main.rs       # runner
     ├── lib.rs        # input_path() and example() helpers
@@ -25,7 +27,7 @@ Run from `2026/`. If `cargo` isn't on your PATH, prefix with `mise exec --`.
 ```bash
 cargo run --release -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
 cargo run --release -- verify                      # every day against accepted answers
-cargo test --release                               # examples; missing files are skipped
+cargo test --release                               # made-up examples, then the puzzles' own; missing files are skipped
 AOC_REQUIRE_INPUTS=1 cargo test --release          # missing files fail
 cargo fmt --check && cargo clippy --all-targets -- -D warnings
 ```
@@ -41,7 +43,11 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings
 
 ## Tests
 
-Put tests in a `#[cfg(test)] mod tests` in the day file. Load examples with `crate::example`;
+Add a made-up example for each part to `tests/made_up_examples.rs`. CI has no puzzle files, so
+these are its only check of most days. Invent the input, and get the answer by hand or from a
+separate brute-force program, not from the solution being tested.
+
+Put tests for the puzzle's own examples in a `#[cfg(test)] mod tests` in the day file. Load examples with `crate::example`;
 never paste puzzle text, examples or inputs into tracked files.
 
 ```rust
