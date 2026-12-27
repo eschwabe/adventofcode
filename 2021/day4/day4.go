@@ -64,6 +64,11 @@ func parse() (Game, []Board) {
 		}
 	}
 
+	// the last board has no blank line after it
+	if len(board.grid) > 0 {
+		boards = append(boards, board)
+	}
+
 	if len(game.numbers) == 0 {
 		fmt.Fprintln(os.Stderr, "error parsing: invalid game input", game)
 	}

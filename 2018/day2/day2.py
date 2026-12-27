@@ -7,7 +7,6 @@ import fileinput
 idList = []
 with fileinput.input(files="day2-input.txt") as f:
     for line in f:
-        # idList.append(sorted(line, reverse=True))
         idList.append(line)
 
 twoLetters = 0
@@ -18,7 +17,7 @@ for id in idList:
     threeLetterFound = False
     occurances = 0
     prev = "\0"
-    for c in id:
+    for c in sorted(id, reverse=True):
         if c == prev:
             occurances += 1
         else:
