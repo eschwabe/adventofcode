@@ -37,7 +37,7 @@ adventofcode/
 
 ### 2024 — TypeScript
 - One file per day in `src/days/` (`day01.ts` through `day16.ts`, `day24.ts` and `day25.ts`), run by `advent.ts`
-- Puzzle inputs stored in `inputs/` (e.g. `1.txt`, `12-test.txt` for test cases)
+- Puzzle inputs stored in `inputs/` (e.g. `1.txt`)
 - Standard Node.js project (`package.json`, `tsconfig.json`)
 
 ### 2025 — TypeScript
@@ -45,7 +45,7 @@ adventofcode/
 - Follows a documented convention in [AGENTS.md](2025/AGENTS.md):
   - Per-day functions: `day_N_parser`, `day_N_1`, `day_N_2`
   - Run via `npx ts-node advent.ts <day> <part> [input_file]`
-  - Inputs in `inputs/N.txt`, test variants as `inputs/N-test.txt`
+  - Inputs in `inputs/N.txt`, examples in `examples/N-test.txt`
   - A switch statement at the bottom of `advent.ts` routes to the correct day/part
 
 ### 2026 — Rust
@@ -53,7 +53,7 @@ adventofcode/
 - Conventions are documented in [AGENTS.md](2026/AGENTS.md):
   - Each day exposes `part1` and `part2`, with tests for the puzzle's examples in the same file
   - A `verify` command runs every day and compares the results with the accepted answers
-- Puzzle inputs, examples and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying). Tests that need a missing file are skipped with a note.
+- Puzzle inputs and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying)
 
 ## Running Solutions
 
@@ -109,7 +109,7 @@ cargo run --release -- verify                      # all days against accepted a
 
 ## Development Workflow (2015, 2026)
 
-1. Save the puzzle input to `inputs/N.txt` and the example to `inputs/N-test.txt` (both stay local)
+1. Save the puzzle input to `inputs/N.txt` (never committed here) and the example to `examples/N-test.txt`
 2. Write a test for the example in `src/days/dayNN.rs`, then implement Part 1
 3. Submit the Part 1 answer to unlock Part 2, and repeat
 4. Record accepted answers in `inputs/N-answers.txt` and run `cargo run --release -- verify`
@@ -128,7 +128,7 @@ Pull requests run each year's tests and lint checks. The commands are in [AGENTS
 | Go | `golangci-lint` (includes `gofmt` and `go vet`) |
 | Python | Ruff |
 
-Tests that need a puzzle example are skipped in CI, because the examples aren't committed. Run them locally with the examples saved in `inputs/`.
+The tests check each day against the examples in its puzzle description, which are in each year's `examples/` folder.
 
 ## License
 

@@ -30,7 +30,10 @@ func TestExamples(t *testing.T) {
 	for _, example := range examples {
 		t.Run("day"+example.day, func(t *testing.T) {
 			t.Parallel()
-			input := openExample(t, example.day+"-test.txt")
+			input, err := os.Open(filepath.Join("examples", example.day+"-test.txt"))
+			if err != nil {
+				t.Fatal(err)
+			}
 			defer func() { _ = input.Close() }()
 
 			command := exec.Command("go", "run", "./day"+example.day)
@@ -55,18 +58,4 @@ func TestExamples(t *testing.T) {
 			}
 		})
 	}
-}
-
-// openExample opens a file from the local, gitignored inputs/ folder. A missing file skips the
-// test, or fails it if AOC_REQUIRE_INPUTS=1.
-func openExample(t *testing.T, name string) *os.File {
-	t.Helper()
-	file, err := os.Open(filepath.Join("inputs", name))
-	if os.IsNotExist(err) && os.Getenv("AOC_REQUIRE_INPUTS") != "1" {
-		t.Skipf("inputs/%s not found", name)
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	return file
 }

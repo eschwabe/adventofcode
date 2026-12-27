@@ -244,9 +244,7 @@ mod tests {
     #[test]
     fn part1_examples() {
         for (file, expected) in [("19-test.txt", "4"), ("19-2-test.txt", "7")] {
-            let Some(input) = crate::example(file) else {
-                return;
-            };
+            let input = crate::example(file);
             assert_eq!(part1(&input).as_deref(), Some(expected), "{file}");
         }
     }
@@ -254,9 +252,7 @@ mod tests {
     #[test]
     fn part2_examples() {
         for (file, expected) in [("19-3-test.txt", "3"), ("19-4-test.txt", "6")] {
-            let Some(input) = crate::example(file) else {
-                return;
-            };
+            let input = crate::example(file);
             assert_eq!(part2(&input).as_deref(), Some(expected), "{file}");
         }
     }

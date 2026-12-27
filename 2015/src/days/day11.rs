@@ -77,9 +77,7 @@ mod tests {
     /// Each line of the example file is an old password and the next valid one.
     #[test]
     fn part1_examples() {
-        let Some(examples) = crate::example("11-test.txt") else {
-            return;
-        };
+        let examples = crate::example("11-test.txt");
         for line in examples.lines() {
             let (input, expected) = line.split_once(' ').expect("old and new password");
             assert_eq!(part1(input).as_deref(), Some(expected), "input {input}");
@@ -89,9 +87,7 @@ mod tests {
     /// Each line of the example file is a password that breaks at least one rule.
     #[test]
     fn invalid_examples() {
-        let Some(examples) = crate::example("11-2-test.txt") else {
-            return;
-        };
+        let examples = crate::example("11-2-test.txt");
         for line in examples.lines() {
             let password = parse(line).expect("eight lowercase letters");
             assert!(!is_valid(&password), "password {line}");

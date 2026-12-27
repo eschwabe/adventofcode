@@ -180,9 +180,7 @@ mod tests {
 
     #[test]
     fn part1_examples() {
-        let Some(examples) = crate::example("4-test.txt") else {
-            return;
-        };
+        let examples = crate::example("4-test.txt");
         for line in examples.lines() {
             let (key, expected) = line.split_once(' ').expect("key and answer");
             assert_eq!(part1(key).as_deref(), Some(expected), "key {key}");

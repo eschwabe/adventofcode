@@ -39,9 +39,7 @@ mod tests {
     /// Each line of the example file is a sequence and the one that follows it.
     #[test]
     fn look_and_say_examples() {
-        let Some(examples) = crate::example("10-test.txt") else {
-            return;
-        };
+        let examples = crate::example("10-test.txt");
         for line in examples.lines() {
             let (sequence, expected) = line.split_once(' ').expect("sequence and its successor");
             assert_eq!(look_and_say(sequence), expected, "sequence {sequence}");

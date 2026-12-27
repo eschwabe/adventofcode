@@ -247,9 +247,7 @@ mod tests {
 
     #[test]
     fn replays_first_example() {
-        let Some(log) = crate::example("22-test.txt") else {
-            return;
-        };
+        let log = crate::example("22-test.txt");
         let (start, spent) = replay(&log);
         // No cheaper set of spells does enough damage in time.
         assert_eq!(least_mana_to_win(start, BOSS_DAMAGE, 0), Some(spent));
@@ -257,9 +255,7 @@ mod tests {
 
     #[test]
     fn replays_second_example() {
-        let Some(log) = crate::example("22-2-test.txt") else {
-            return;
-        };
+        let log = crate::example("22-2-test.txt");
         let (start, spent) = replay(&log);
         assert!(least_mana_to_win(start, BOSS_DAMAGE, 0).is_some_and(|least| least <= spent));
     }

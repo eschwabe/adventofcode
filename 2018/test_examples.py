@@ -1,10 +1,5 @@
-"""Run each day's script on the puzzle's own example and check what it prints.
+"""Run each day's script on the puzzle's own example and check what it prints."""
 
-Examples are loaded from the local, gitignored inputs/ folder. A missing one is
-skipped, or fails if AOC_REQUIRE_INPUTS=1.
-"""
-
-import os
 import shutil
 import subprocess
 import sys
@@ -17,14 +12,9 @@ YEAR = Path(__file__).parent
 
 class ExamplesTest(unittest.TestCase):
     def run_day(self, day, example):
-        source = YEAR / "inputs" / example
-        if not source.exists():
-            if os.environ.get("AOC_REQUIRE_INPUTS") == "1":
-                self.fail(f"missing required input {source}")
-            self.skipTest(f"{source} not found")
         # The scripts read dayN-input.txt from the current folder.
         with tempfile.TemporaryDirectory() as folder:
-            shutil.copy(source, Path(folder) / f"day{day}-input.txt")
+            shutil.copy(YEAR / "examples" / example, Path(folder) / f"day{day}-input.txt")
             result = subprocess.run(
                 [sys.executable, YEAR / f"day{day}" / f"day{day}.py"],
                 cwd=folder,

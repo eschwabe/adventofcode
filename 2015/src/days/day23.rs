@@ -108,9 +108,7 @@ mod tests {
 
     #[test]
     fn example_program() {
-        let Some(input) = crate::example("23-test.txt") else {
-            return;
-        };
+        let input = crate::example("23-test.txt");
         let program = parse(&input).expect("example should parse");
         assert_eq!(run(&program, [0, 0]), Some([2, 0]));
         // Starting at 1 means the jump isn't taken.

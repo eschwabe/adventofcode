@@ -70,18 +70,14 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("14-test.txt") else {
-            return;
-        };
+        let input = crate::example("14-test.txt");
         let herd = parse(&input).unwrap();
         assert_eq!(winning_distance(&herd, 1000), Some(1120));
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("14-test.txt") else {
-            return;
-        };
+        let input = crate::example("14-test.txt");
         let herd = parse(&input).unwrap();
         assert_eq!(winning_points(&herd, 1000), Some(689));
     }

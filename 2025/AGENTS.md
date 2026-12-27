@@ -8,7 +8,10 @@
 ├── src/days/          # Solutions, one file per day (day01.ts to day12.ts)
 ├── package.json       # Node.js dependencies
 ├── tsconfig.json      # TypeScript configuration
-├── inputs/            # Puzzle input files (one per day)
+├── tests/             # Checks each part against the puzzle's example
+├── examples/          # The puzzles' own examples
+│   └── 1-test.txt
+├── inputs/            # Puzzle input files (one per day, never committed here)
 │   └── 1.txt
 └── AGENTS.md          # This file
 ```
@@ -71,10 +74,10 @@ The bottom of `advent.ts` contains a switch statement that routes to the appropr
 ### Input Files
 - Store puzzle inputs in `inputs/` directory
 - Use naming convention: `{day}.txt` (e.g., `1.txt`, `2.txt`)
-- Test inputs can use suffix: `{day}-test.txt`
+- Examples go in `examples/`: `{day}-test.txt`, then `{day}-2-test.txt` for a second one
 
 ### Testing Approach
-- Test with example inputs from puzzle description first
+- Add the example from the puzzle description to `tests/examples.test.ts` first, and run `npm test`
 - Verify against expected outputs before running on actual input
 - Run both parts after implementing to ensure part 1 still works
 

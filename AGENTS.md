@@ -33,11 +33,11 @@ CI runs these on every pull request:
 
 Tests check each day against the examples in its puzzle description. Use only those, never made-up ones.
 
-The examples can't be committed, so tests load them from the year's local `inputs/` folder (`N-test.txt`, then `N-2-test.txt` for a second one). A missing example is skipped, which is what happens to most tests in CI. Set `AOC_REQUIRE_INPUTS=1` to make it fail instead.
+Examples are in each year's `examples/` folder, as `N-test.txt`, then `N-2-test.txt` for a second one. A missing example fails its test.
 
 ## Rules
 
-- Never commit puzzle text, examples, inputs or answers. Advent of Code [asks people not to share them](https://adventofcode.com/about#faq_copying). `.gitignore` covers the usual file names.
+- Never commit puzzle text, inputs or answers, because Advent of Code [asks people not to share them](https://adventofcode.com/about#faq_copying). Inputs and answers go in a private repository. Examples from the puzzle descriptions can be committed. `.gitignore` covers the usual file names.
 - `.gitignore` starts by ignoring everything and then allows files that have an extension, so a new file without one needs `git add -f` or its own exception.
 - Commit messages look like `Add Day N Part X solution - brief description`.
 - Changes to `master` go through a pull request.

@@ -63,17 +63,13 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("8-test.txt") else {
-            return;
-        };
+        let input = crate::example("8-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("12"));
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("8-test.txt") else {
-            return;
-        };
+        let input = crate::example("8-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("19"));
     }
 

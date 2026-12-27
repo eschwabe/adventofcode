@@ -100,9 +100,7 @@ mod tests {
     /// Each example is the grid after every step, starting with the initial
     /// state, separated by blank lines.
     fn check_frames(name: &str, advance: fn(&Grid) -> Grid, expected_lit: usize) {
-        let Some(example) = crate::example(name) else {
-            return;
-        };
+        let example = crate::example(name);
         let frames: Vec<Grid> = example
             .split("\n\n")
             .map(|frame| parse(frame).unwrap())

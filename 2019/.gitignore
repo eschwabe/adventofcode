@@ -3,7 +3,7 @@
 .kotlin/
 build/
 
-# Puzzle inputs, examples, text and answers stay local:
+# Puzzle inputs, text and answers stay out of this repository:
 # https://adventofcode.com/2019/about#faq_copying
 inputs/*
 !inputs/.gitkeep

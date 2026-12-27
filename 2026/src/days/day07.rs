@@ -166,17 +166,13 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("7-test.txt") else {
-            return;
-        };
+        let input = crate::example("7-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("10185,13797"));
     }
 
     #[test]
     fn example_intermediate_locations() {
-        let Some(input) = crate::example("7-test.txt") else {
-            return;
-        };
+        let input = crate::example("7-test.txt");
         let instructions = parse(&input).unwrap();
         assert_eq!(locate(&instructions, "B"), Some((10623, 13546)));
         assert_eq!(locate(&instructions, "D"), Some((10501, 13717)));

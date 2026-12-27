@@ -58,9 +58,7 @@ mod tests {
     /// The example file is the top-left corner of the grid of codes.
     #[test]
     fn part1_example() {
-        let Some(grid) = crate::example("25-test.txt") else {
-            return;
-        };
+        let grid = crate::example("25-test.txt");
         for (row, line) in (1..).zip(grid.lines()) {
             for (column, expected) in (1..).zip(line.split_whitespace()) {
                 let message = format!("row {row}, column {column}.\n");

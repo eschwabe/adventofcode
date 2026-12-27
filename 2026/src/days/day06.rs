@@ -141,17 +141,13 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("6-test.txt") else {
-            return;
-        };
+        let input = crate::example("6-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("6"));
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("6-test.txt") else {
-            return;
-        };
+        let input = crate::example("6-test.txt");
         let anchors = [(1, (11, 20)), (2, (10, 22)), (3, (12, 20))];
         let wires = parse(&input).unwrap();
         assert_eq!(locate(&wires, &anchors, 7), Some((12, 22)));

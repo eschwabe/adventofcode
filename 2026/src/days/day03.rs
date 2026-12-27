@@ -54,9 +54,7 @@ mod tests {
 
     fn check(part: fn(&str) -> Option<String>, examples: &[(&str, &str)]) {
         for &(name, expected) in examples {
-            let Some(input) = crate::example(name) else {
-                continue;
-            };
+            let input = crate::example(name);
             assert_eq!(part(&input).as_deref(), Some(expected), "{name}");
         }
     }

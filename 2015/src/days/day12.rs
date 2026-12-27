@@ -105,9 +105,7 @@ mod tests {
 
     /// Each line of the example file is an input and its expected answer.
     fn check_examples(name: &str, solve: fn(&str) -> Option<String>) {
-        let Some(examples) = crate::example(name) else {
-            return;
-        };
+        let examples = crate::example(name);
         for line in examples.lines() {
             let (input, expected) = line.split_once(' ').expect("input and expected answer");
             assert_eq!(solve(input).as_deref(), Some(expected), "input {input}");

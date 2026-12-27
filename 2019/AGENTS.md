@@ -8,9 +8,10 @@ Solutions are in Kotlin, standard library only. Ask before adding a dependency.
 2019/
 ├── mise.toml         # pinned Java and Gradle versions
 ├── build.gradle.kts  # pinned Kotlin and ktlint versions
-├── inputs/           # local only, never committed
+├── examples/         # the puzzles' own examples
+│   └── N-test.txt        (N-2-test.txt, N-3-test.txt for further ones)
+├── inputs/           # never committed here
 │   ├── N.txt             real input
-│   ├── N-test.txt        example (N-2-test.txt, N-3-test.txt for further ones)
 │   └── N-answers.txt     accepted answers, one per line
 └── src/
     ├── main/kotlin/advent/
@@ -29,8 +30,7 @@ Run from `2019/`. If `gradle` isn't on your PATH, prefix with `mise exec --`.
 ```bash
 gradle -q run --args="<day> <part> [input_file]"   # defaults to inputs/<day>.txt
 gradle -q run --args="verify"                      # every day against accepted answers
-gradle check                                       # tests and formatting; missing examples are skipped
-AOC_REQUIRE_INPUTS=1 gradle check                  # missing examples fail
+gradle check                                       # tests and formatting
 gradle ktlintFormat                                # fix formatting
 ```
 
@@ -46,4 +46,4 @@ gradle ktlintFormat                                # fix formatting
 ## Tests
 
 Examples are checked in `ExamplesTest.kt` with `checkExample` and `checkLines`, which load them from
-`inputs/`. Never paste puzzle text, examples or inputs into tracked files.
+`examples/`. Use only the puzzle's own examples, and never paste puzzle text or inputs into tracked files.

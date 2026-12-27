@@ -158,28 +158,20 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("11-test.txt") else {
-            return;
-        };
+        let input = crate::example("11-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("3545"));
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("11-test.txt") else {
-            return;
-        };
+        let input = crate::example("11-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("40"));
     }
 
     #[test]
     fn part2_example_locations() {
-        let (Some(input), Some(listed)) = (
-            crate::example("11-test.txt"),
-            crate::example("11-4-test.txt"),
-        ) else {
-            return;
-        };
+        let input = crate::example("11-test.txt");
+        let listed = crate::example("11-4-test.txt");
         let expected: Vec<i64> = listed
             .split([',', '\n'])
             .map(str::trim)
@@ -196,9 +188,7 @@ mod tests {
 
     #[test]
     fn unconditional_instructions() {
-        let Some(input) = crate::example("11-2-test.txt") else {
-            return;
-        };
+        let input = crate::example("11-2-test.txt");
         let program = parse(&input).unwrap();
         assert_eq!(run(&program[..1], 11), 8);
         assert_eq!(run(&program, 11), 85);
@@ -206,9 +196,7 @@ mod tests {
 
     #[test]
     fn condition_is_strict() {
-        let Some(input) = crate::example("11-3-test.txt") else {
-            return;
-        };
+        let input = crate::example("11-3-test.txt");
         let program = parse(&input).unwrap();
         assert_eq!(run(&program, 90), 100);
         assert_eq!(run(&program, 100), 100);

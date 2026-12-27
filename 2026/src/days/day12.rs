@@ -288,30 +288,22 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("12-test.txt") else {
-            return;
-        };
+        let input = crate::example("12-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("19472200"));
     }
 
     #[test]
     fn example_without_expansion() {
-        let Some(input) = crate::example("12-test.txt") else {
-            return;
-        };
+        let input = crate::example("12-test.txt");
         let schematic = parse(&input).unwrap();
         assert_eq!(fewest_steps(&schematic, 0), Some(40));
     }
 
     #[test]
     fn example_maps() {
-        let (Some(input), Some(mundane), Some(expanded)) = (
-            crate::example("12-test.txt"),
-            crate::example("12-2-test.txt"),
-            crate::example("12-3-test.txt"),
-        ) else {
-            return;
-        };
+        let input = crate::example("12-test.txt");
+        let mundane = crate::example("12-2-test.txt");
+        let expanded = crate::example("12-3-test.txt");
         let schematic = parse(&input).unwrap();
 
         let floor = deploy(&expand(&schematic, 0), &schematic, |room| &room.floor);
@@ -331,9 +323,7 @@ mod tests {
 
     #[test]
     fn matches_walking_the_whole_map() {
-        let Some(input) = crate::example("12-test.txt") else {
-            return;
-        };
+        let input = crate::example("12-test.txt");
         let schematic = parse(&input).unwrap();
         for expansions in 0..=2 {
             let floor = deploy(&expand(&schematic, expansions), &schematic, |room| {
