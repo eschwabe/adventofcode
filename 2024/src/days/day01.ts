@@ -34,22 +34,15 @@ export function day_1_1(data: string) {
 export function day_1_2(data: string) {
     const { list1, list2 } = day_1_data_parser(data);
 
-    list1.sort((a, b) => a - b);
-    list2.sort((a, b) => a - b);
+    const counts = new Map<number, number>();
+    for (const value of list2) {
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
 
-    let i1 = 0;
-    let i2 = 0;
+    // a number that repeats in the left list counts each time
     let similarity = 0;
-
-    while (i1 < list1.length && i2 < list2.length) {
-        if (list1[i1] === list2[i2]) {
-            similarity += list1[i1];
-            i2++;
-        } else if (list1[i1] < list2[i2]) {
-            i1++;
-        } else {
-            i2++;
-        }
+    for (const value of list1) {
+        similarity += value * (counts.get(value) ?? 0);
     }
 
     return similarity;

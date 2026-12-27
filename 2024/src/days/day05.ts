@@ -35,8 +35,8 @@ export function day_5_2(data: string): number {
     for (const page of pages) {
         let valid = true;
         for (let i = 0; i < page.length - 1; i++) {
-            const rule = rules[page[i]];
-            if (!rule.has(page[i + 1])) {
+            // out of order if a rule puts the next page first
+            if (rules[page[i + 1]]?.has(page[i])) {
                 valid = false;
                 // swap elements and retsart scan
                 const tmp = page[i];
@@ -61,8 +61,8 @@ export function day_5_1(data: string): number {
     for (const page of pages) {
         let valid = true;
         for (let i = 0; i < page.length - 1; i++) {
-            const rule = rules[page[i]];
-            if (!rule.has(page[i + 1])) {
+            // out of order if a rule puts the next page first
+            if (rules[page[i + 1]]?.has(page[i])) {
                 valid = false;
                 break;
             }
