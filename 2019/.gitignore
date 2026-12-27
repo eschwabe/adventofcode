@@ -1,0 +1,9 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+
+# Puzzle inputs, examples, text and answers stay local:
+# https://adventofcode.com/2019/about#faq_copying
+inputs/*
+!inputs/.gitkeep

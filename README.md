@@ -8,6 +8,7 @@ Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning 
 adventofcode/
 ├── 2015/   # Rust solutions (one file per day)
 ├── 2018/   # Python solutions
+├── 2019/   # Kotlin solutions (one file per day)
 ├── 2021/   # Go solutions
 ├── 2024/   # TypeScript solutions (single-file)
 ├── 2025/   # TypeScript solutions (single-file)
@@ -24,6 +25,11 @@ adventofcode/
 ### 2018 — Python
 - One folder per day (`day1`, `day2`, `day3`)
 - Each folder contains a standalone `.py` script for that day's puzzle
+
+### 2019 — Kotlin
+- One Gradle project, standard library only, with a file per day in `src/main/kotlin/advent/days/` (`Day01.kt` through `Day25.kt`)
+- The Intcode computer that about half the days build on is in `Intcode.kt`
+- Conventions are documented in [AGENTS.md](2019/AGENTS.md)
 
 ### 2021 — Go
 - One folder per day (`day1` through `day10`)
@@ -54,6 +60,17 @@ adventofcode/
 **Python (2018):**
 ```bash
 cd 2018/day1 && python3 day1.py   # reads your own day1-input.txt from the same folder
+```
+
+**Kotlin (2019):**
+
+The Java and Gradle versions are pinned in `mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in the folder once.
+
+```bash
+cd 2019
+gradle -q run --args="<day> <part> [input_file]"   # defaults to inputs/<day>.txt
+gradle check                                       # puzzle examples and formatting
+gradle -q run --args="verify"                      # all days against accepted answers
 ```
 
 **Go (2021):**
