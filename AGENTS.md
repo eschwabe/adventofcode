@@ -35,6 +35,8 @@ Tests check each day against the examples in its puzzle description. Use only th
 
 Examples are in each year's `examples/` folder, as `N-test.txt`, then `N-2-test.txt` for a second one. A missing example fails its test.
 
+The TypeScript years install two compilers. `tsc` is version 7 (`@typescript/native`), and the `typescript` package is version 6, because `typescript-eslint` still needs it.
+
 ## Rules
 
 - Never commit puzzle text, inputs or answers, because Advent of Code [asks people not to share them](https://adventofcode.com/about#faq_copying). Inputs and answers go in a private repository. Examples from the puzzle descriptions can be committed. `.gitignore` covers the usual file names.
