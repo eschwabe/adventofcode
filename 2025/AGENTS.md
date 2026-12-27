@@ -99,7 +99,8 @@ The bottom of `advent.ts` contains a switch statement that routes to the appropr
 
 ## Dependencies
 
-- **TypeScript** (^5.7.2): Language and compiler
+- **TypeScript 7** (`@typescript/native`): Type-checking, run by `tsc`
+- **TypeScript 6** (`typescript`): Used by ESLint and `ts-node`, which don't work with version 7 alone yet
 - **@types/node** (^22.10.1): Node.js type definitions
 - **Node.js**: Runtime environment
 
