@@ -73,13 +73,13 @@ jobs:
       - run: npm run lint
       - run: npm test
 
-  go:
-    name: Go (2021)
+  # The ruleset for master requires a check with this name.
+  go-python:
+    name: Go and Python
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: "2021"
+    env:
+      RUFF: ruff==0.16.9
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -91,19 +91,14 @@ jobs:
         with:
           version: v2.14.0
           working-directory: "2021"
-      - run: go test ./...
-
-  python:
-    name: Python (2018)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
+      - name: Test Go solutions
+        working-directory: "2021"
+        run: go test ./...
+      - name: Lint Python solutions
         working-directory: "2018"
-    env:
-      RUFF: ruff==0.16.9
-    steps:
-      - uses: actions/checkout@v7
-      - run: pipx run "$RUFF" check
-      - run: pipx run "$RUFF" format --check
-      - run: python3 -m unittest -v
+        run: |
+          pipx run "$RUFF" check
+          pipx run "$RUFF" format --check
+      - name: Test Python solutions
+        working-directory: "2018"
+        run: python3 -m unittest -v
