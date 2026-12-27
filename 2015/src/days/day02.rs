@@ -42,9 +42,7 @@ mod tests {
 
     /// Check each "box expected" line of an example file.
     fn check_examples(name: &str, solve: fn(&str) -> Option<String>) {
-        let Some(examples) = crate::example(name) else {
-            return;
-        };
+        let examples = crate::example(name);
         for line in examples.lines() {
             let (input, expected) = line.split_once(' ').expect("box and expected answer");
             assert_eq!(solve(input).as_deref(), Some(expected), "box {input}");

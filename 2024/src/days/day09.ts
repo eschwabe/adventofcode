@@ -2,9 +2,9 @@ function day_9_disk_layout(data: string): number[] {
     // DiskMap: 12345
     // DiskLayout: 0..111....22222
 
-    let diskMap = data.split('').map(Number);
+    const diskMap = data.split('').map(Number);
     let fileId = 0;
-    let diskLayout : number[] = []
+    const diskLayout : number[] = []
     for (let i = 0; i < diskMap.length; i++) {
         for (let j = 0; j < diskMap[i]; j++) {
             if (i % 2 === 0) {
@@ -34,7 +34,7 @@ function day_9_checksum(diskLayout: number[]) {
 
 export function day_9_2(data: string): number {
 
-    let diskLayout = day_9_disk_layout(data);
+    const diskLayout = day_9_disk_layout(data);
 
     let end = diskLayout.length - 1;
 
@@ -44,13 +44,13 @@ export function day_9_2(data: string): number {
         while (diskLayout[end] === -1) {
             end--;
         }
-        let fileId = diskLayout[end];
-        let fileEnd = end;
+        const fileId = diskLayout[end];
+        const fileEnd = end;
 
         while (diskLayout[end] === fileId) {
             end--;
         }
-        let fileStart = end + 1;
+        const fileStart = end + 1;
 
         // find a block to swap
         let start = 0;
@@ -58,11 +58,11 @@ export function day_9_2(data: string): number {
             while (diskLayout[start] != -1 && start < fileStart) {
                 start++;
             }
-            let freeSpaceStart = start;
+            const freeSpaceStart = start;
             while (diskLayout[start] === -1) {
                 start++;
             }
-            let freeSpaceEnd = start - 1;
+            const freeSpaceEnd = start - 1;
 
             // swap if fits
             if (fileEnd - fileStart <= freeSpaceEnd - freeSpaceStart) {
@@ -82,7 +82,7 @@ export function day_9_2(data: string): number {
 
 export function day_9_1(data: string): number {
 
-    let diskLayout = day_9_disk_layout(data);
+    const diskLayout = day_9_disk_layout(data);
 
     let start = 0;
     let end = diskLayout.length - 1;

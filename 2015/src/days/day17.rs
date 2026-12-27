@@ -55,25 +55,21 @@ mod tests {
     /// The example stores less eggnog than the real puzzle.
     const EXAMPLE_EGGNOG: usize = 25;
 
-    fn example_combinations() -> Option<Vec<u64>> {
-        let input = crate::example("17-test.txt")?;
+    fn example_combinations() -> Vec<u64> {
+        let input = crate::example("17-test.txt");
         let containers = parse(&input).expect("valid example");
-        Some(combinations_by_size(&containers, EXAMPLE_EGGNOG))
+        combinations_by_size(&containers, EXAMPLE_EGGNOG)
     }
 
     #[test]
     fn part1_example() {
-        let Some(combinations) = example_combinations() else {
-            return;
-        };
+        let combinations = example_combinations();
         assert_eq!(all_sizes(&combinations), 4);
     }
 
     #[test]
     fn part2_example() {
-        let Some(combinations) = example_combinations() else {
-            return;
-        };
+        let combinations = example_combinations();
         assert_eq!(smallest_size(&combinations), Some(3));
     }
 }

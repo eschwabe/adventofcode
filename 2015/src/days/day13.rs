@@ -91,9 +91,7 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("13-test.txt") else {
-            return;
-        };
+        let input = crate::example("13-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("330"));
     }
 
@@ -101,9 +99,7 @@ mod tests {
     /// pair of neighbours, and by hand the best line of four guests scores 286.
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("13-test.txt") else {
-            return;
-        };
+        let input = crate::example("13-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("286"));
     }
 }

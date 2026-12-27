@@ -7,9 +7,10 @@ Solutions are in Rust, standard library only. Ask before adding a crate.
 ```
 2015/
 ├── mise.toml         # pinned Rust version
-├── inputs/           # local only, never committed
+├── examples/         # the puzzles' own examples
+│   └── N-test.txt        (N-2-test.txt, N-3-test.txt for further ones)
+├── inputs/           # never committed here
 │   ├── N.txt             real input
-│   ├── N-test.txt        example (N-2-test.txt, N-3-test.txt for further ones)
 │   ├── N-puzzle.md       puzzle text
 │   └── N-answers.txt     accepted answers, one per line
 └── src/
@@ -25,8 +26,7 @@ Run from `2015/`. If `cargo` isn't on your PATH, prefix with `mise exec --`.
 ```bash
 cargo run --release -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
 cargo run --release -- verify                      # every day against accepted answers
-cargo test --release                               # examples; missing files are skipped
-AOC_REQUIRE_INPUTS=1 cargo test --release          # missing files fail
+cargo test --release                               # puzzle examples
 cargo fmt --check && cargo clippy --all-targets -- -D warnings
 ```
 
@@ -42,19 +42,19 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings
 ## Tests
 
 Put tests in a `#[cfg(test)] mod tests` in the day file. Load examples with `crate::example`;
-never paste puzzle text, examples or inputs into tracked files.
+use only the puzzle's own examples, and never paste puzzle text or inputs into tracked files.
 
 ```rust
 #[test]
 fn part1_example() {
-    let Some(input) = crate::example("1-test.txt") else { return };
+    let input = crate::example("1-test.txt");
     assert_eq!(part1(&input).as_deref(), Some("42"));
 }
 ```
 
 ## Workflow
 
-1. Save the input, puzzle text and example to `inputs/`.
+1. Save the input and puzzle text to `inputs/`, and the example to `examples/`.
 2. Write the example test, then solve part 1.
 3. Submit part 1 to unlock part 2, then repeat for part 2.
 4. Record accepted answers in `inputs/N-answers.txt` and run `verify`.

@@ -80,29 +80,21 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("8-test.txt") else {
-            return;
-        };
+        let input = crate::example("8-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("dceacbed"));
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("8-test.txt") else {
-            return;
-        };
+        let input = crate::example("8-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("edebcaac"));
     }
 
     /// Each block of the walkthrough ends with the string after that step.
     #[test]
     fn letters_match_every_example_step() {
-        let Some(input) = crate::example("8-test.txt") else {
-            return;
-        };
-        let Some(walkthrough) = crate::example("8-2-test.txt") else {
-            return;
-        };
+        let input = crate::example("8-test.txt");
+        let walkthrough = crate::example("8-2-test.txt");
         let seed: Vec<char> = parse(&input).unwrap().seed.chars().collect();
         let blocks: Vec<&str> = walkthrough.trim_end().split("\n\n").collect();
         assert_eq!(blocks.len(), 11);

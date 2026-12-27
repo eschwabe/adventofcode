@@ -25,7 +25,6 @@ application {
 
 tasks.test {
     useJUnitPlatform()
-    // Rerun when a local example is added or changed.
-    inputs.dir("inputs")
-    inputs.property("requireInputs", providers.environmentVariable("AOC_REQUIRE_INPUTS").orElse(""))
+    // Rerun when an example is added or changed.
+    inputs.dir("examples")
 }

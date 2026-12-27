@@ -61,17 +61,13 @@ mod tests {
 
     #[test]
     fn part1_examples() {
-        let Some(input) = crate::example("2-test.txt") else {
-            return;
-        };
+        let input = crate::example("2-test.txt");
         assert_eq!(solve_lines(&input, part1), ["16", "11", "30", "35"]);
     }
 
     #[test]
     fn part2_examples() {
-        let Some(input) = crate::example("2-2-test.txt") else {
-            return;
-        };
+        let input = crate::example("2-2-test.txt");
         assert_eq!(solve_lines(&input, part2), ["32", "33", "55", "103"]);
     }
 }

@@ -53,9 +53,7 @@ mod tests {
 
     /// Check a solver against a file with one "moves expected" pair per line.
     fn check(solve: fn(&str) -> Option<String>, file: &str) {
-        let Some(examples) = crate::example(file) else {
-            return;
-        };
+        let examples = crate::example(file);
         for line in examples.lines() {
             let (moves, expected) = line.split_once(' ').expect("moves and expected count");
             assert_eq!(solve(moves).as_deref(), Some(expected), "{moves}");

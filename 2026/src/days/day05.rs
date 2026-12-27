@@ -141,11 +141,8 @@ mod tests {
 
     #[test]
     fn reachable_example() {
-        let (Some(input), Some(listing)) =
-            (crate::example("5-test.txt"), crate::example("5-2-test.txt"))
-        else {
-            return;
-        };
+        let input = crate::example("5-test.txt");
+        let listing = crate::example("5-2-test.txt");
         let expected: HashSet<u64> = listing
             .lines()
             .map(|line| line.split_once(':').unwrap().0.parse().unwrap())
@@ -155,9 +152,7 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("5-test.txt") else {
-            return;
-        };
+        let input = crate::example("5-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("4268"));
     }
 
@@ -172,9 +167,7 @@ mod tests {
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("5-test.txt") else {
-            return;
-        };
+        let input = crate::example("5-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("35332647"));
     }
 }

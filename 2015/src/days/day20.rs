@@ -56,9 +56,7 @@ mod tests {
     /// Each line of the example file is an input and its expected answer.
     #[test]
     fn part1_examples() {
-        let Some(examples) = crate::example("20-test.txt") else {
-            return;
-        };
+        let examples = crate::example("20-test.txt");
         for line in examples.lines() {
             let (input, expected) = line.split_once(' ').expect("input and expected answer");
             assert_eq!(part1(input).as_deref(), Some(expected), "input {input}");

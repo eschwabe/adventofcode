@@ -1,6 +1,6 @@
 export function day_3_2(data: string) {
 
-    const matches = data.matchAll(/mul\((\d+),(\d+)\)|do\(\)|don\'t\(\)/g);
+    const matches = data.matchAll(/mul\((\d+),(\d+)\)|do\(\)|don't\(\)/g);
     let sum = 0;
     let enabled = true;
 

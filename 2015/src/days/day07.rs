@@ -111,11 +111,8 @@ mod tests {
 
     #[test]
     fn example_signals() {
-        let (Some(input), Some(expected)) =
-            (crate::example("7-test.txt"), crate::example("7-2-test.txt"))
-        else {
-            return;
-        };
+        let input = crate::example("7-test.txt");
+        let expected = crate::example("7-2-test.txt");
         let circuit = parse(&input).unwrap();
         for line in expected.lines() {
             let (wire, value) = line.split_once(' ').unwrap();

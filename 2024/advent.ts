@@ -78,7 +78,7 @@ function main() {
             return;
         }
 
-        let result = functionMap[functionSelector as keyof typeof functionMap](data);
+        const result = functionMap[functionSelector as keyof typeof functionMap](data);
 
         console.log("Day " + functionSelector + ": " + result);
     });

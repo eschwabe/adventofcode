@@ -55,9 +55,7 @@ mod tests {
 
     /// Each example line holds a string and its verdict, "nice" or "naughty".
     fn check_examples(name: &str, part: fn(&str) -> Option<String>) {
-        let Some(examples) = crate::example(name) else {
-            return;
-        };
+        let examples = crate::example(name);
         for line in examples.lines() {
             let (string, verdict) = line.split_once(' ').expect("string and verdict");
             let expected = match verdict {

@@ -306,26 +306,20 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("10-test.txt") else {
-            return;
-        };
+        let input = crate::example("10-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("48384"));
     }
 
     #[test]
     fn fewest_instructions_per_region() {
-        let Some(input) = crate::example("10-test.txt") else {
-            return;
-        };
+        let input = crate::example("10-test.txt");
         let fewest: Vec<_> = parse(&input).iter().map(fewest_instructions).collect();
         assert_eq!(fewest, [Some(28), Some(36), Some(48)]);
     }
 
     #[test]
     fn robot_to_shelter_distances() {
-        let Some(input) = crate::example("10-2-test.txt") else {
-            return;
-        };
+        let input = crate::example("10-2-test.txt");
         let regions = parse(&input);
         let [region] = regions.as_slice() else {
             panic!("expected one region, got {}", regions.len());
@@ -338,17 +332,13 @@ mod tests {
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("10-test.txt") else {
-            return;
-        };
+        let input = crate::example("10-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("11424"));
     }
 
     #[test]
     fn fewest_broadcasts_per_region() {
-        let Some(input) = crate::example("10-test.txt") else {
-            return;
-        };
+        let input = crate::example("10-test.txt");
         let fewest: Vec<_> = parse(&input).iter().map(fewest_broadcasts).collect();
         assert_eq!(fewest, [Some(21), Some(16), Some(34)]);
     }

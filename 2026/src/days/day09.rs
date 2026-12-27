@@ -265,18 +265,14 @@ mod tests {
 
     #[track_caller]
     fn check_part1(file: &str, expected: &str) {
-        let Some(input) = crate::example(file) else {
-            return;
-        };
+        let input = crate::example(file);
         assert_eq!(part1(&input).as_deref(), Some(expected));
     }
 
     #[track_caller]
     fn check_board(damaged: &str, repaired: &str, solve: fn(&mut Board)) {
-        let (Some(damaged), Some(repaired)) = (crate::example(damaged), crate::example(repaired))
-        else {
-            return;
-        };
+        let damaged = crate::example(damaged);
+        let repaired = crate::example(repaired);
         let mut board = Board::parse(&damaged);
         solve(&mut board);
         let shapes: Vec<_> = board.tiles.iter().map(|tile| tile.shape()).collect();
@@ -315,9 +311,7 @@ mod tests {
 
     #[track_caller]
     fn check_part2(file: &str, expected: &str) {
-        let Some(input) = crate::example(file) else {
-            return;
-        };
+        let input = crate::example(file);
         assert_eq!(part2(&input).as_deref(), Some(expected));
     }
 

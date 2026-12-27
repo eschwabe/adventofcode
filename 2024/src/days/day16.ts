@@ -52,8 +52,8 @@ function day_16_find_shortest_path(grid: string[][], startRow: number, startCol:
 
 export function day_16_1(data: string): number {
     const grid = day_16_parser(data);
-    let startRow = grid.length - 2;
-    let startCol = 1;
+    const startRow = grid.length - 2;
+    const startCol = 1;
 
     return day_16_find_shortest_path(grid, startRow, startCol);
 }

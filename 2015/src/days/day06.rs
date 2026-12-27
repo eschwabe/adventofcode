@@ -95,9 +95,7 @@ mod tests {
     /// Each example line is an instruction, then the total after following
     /// every instruction up to and including that one.
     fn check_running_totals(name: &str, solve: fn(&str) -> Option<String>) {
-        let Some(examples) = crate::example(name) else {
-            return;
-        };
+        let examples = crate::example(name);
         let mut instructions = String::new();
         for line in examples.lines() {
             let (instruction, expected) = line.rsplit_once(' ').unwrap();

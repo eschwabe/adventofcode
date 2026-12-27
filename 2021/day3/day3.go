@@ -81,11 +81,11 @@ func part2(report []Report) {
 
 		if len(oxygenReports) > 1 {
 			oneBitsInPos := getOneBitCountInPos(oxygenReports, pos)
-			oxygenReports = filterReport(oxygenReports, pos, oneBitsInPos >= (len(oxygenReports)/2))
+			oxygenReports = filterReport(oxygenReports, pos, oneBitsInPos*2 >= len(oxygenReports))
 		}
 		if len(co2Reports) > 1 {
 			oneBitsInPos := getOneBitCountInPos(co2Reports, pos)
-			co2Reports = filterReport(co2Reports, pos, !(oneBitsInPos >= (len(co2Reports) / 2)))
+			co2Reports = filterReport(co2Reports, pos, oneBitsInPos*2 < len(co2Reports))
 		}
 	}
 

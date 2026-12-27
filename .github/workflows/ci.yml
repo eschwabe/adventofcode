@@ -69,22 +69,36 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
 
+  # The ruleset for master requires a check with this name.
   go-python:
     name: Go and Python
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      RUFF: ruff==0.16.9
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version-file: 2021/go.mod
           cache: false
-      - name: Vet Go solutions
+      # Also checks formatting and runs go vet.
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.14.0
+          working-directory: "2021"
+      - name: Test Go solutions
+        working-directory: "2021"
+        run: go test ./...
+      - name: Lint Python solutions
+        working-directory: "2018"
         run: |
-          for file in 2021/*/*.go; do
-            go vet "$file"
-          done
-      - name: Check Python syntax
-        run: python3 -m compileall -q 2018
+          pipx run "$RUFF" check
+          pipx run "$RUFF" format --check
+      - name: Test Python solutions
+        working-directory: "2018"
+        run: python3 -m unittest -v

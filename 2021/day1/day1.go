@@ -1,75 +1,63 @@
 package main
+
 import (
-  "bufio"
-  "fmt"
-  "os"
-  "strconv"
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
 )
 
 func main() {
-  //part1()
-  part2()
+	depths := parse()
+	fmt.Fprintln(os.Stdout, "Part1")
+	part1(depths)
+	fmt.Fprintln(os.Stdout, "Part2")
+	part2(depths)
 }
 
-func part1() {
-    scanner := bufio.NewScanner(os.Stdin)
-    var prev int = -1
-    increase_count := 0
-    for scanner.Scan() {
-      line := scanner.Text()    
-      //fmt.Println(line)
-      val, err := strconv.Atoi(line)
-      if err != nil {
-        fmt.Fprintln(os.Stderr, "error parsing", err)
-      }
-
-      if prev != -1 && val > prev {
-        increase_count++
-      }
-
-      prev = val
-    }
-    if err := scanner.Err(); err != nil {
-        fmt.Fprintln(os.Stderr, "reading stdin:", err)
-    } else {
-      fmt.Fprintln(os.Stdout, "increase count:", increase_count)
-    }
+func parse() []int {
+	scanner := bufio.NewScanner(os.Stdin)
+	depths := make([]int, 0)
+	for scanner.Scan() {
+		val, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "error parsing", err)
+		}
+		depths = append(depths, val)
+	}
+	if err := scanner.Err(); err != nil {
+		fmt.Fprintln(os.Stderr, "reading stdin:", err)
+	}
+	return depths
 }
 
-func part2() {
-    scanner := bufio.NewScanner(os.Stdin)
-    var prev int = -1
-    s := make([]int, 0)
-    increase_count := 0
-    for scanner.Scan() {
-      line := scanner.Text()    
-      //fmt.Println(line)
-      val, err := strconv.Atoi(line)
-      if err != nil {
-        fmt.Fprintln(os.Stderr, "error parsing", err)
-      }
+func part1(depths []int) {
+	prev := -1
+	increase_count := 0
+	for _, val := range depths {
+		if prev != -1 && val > prev {
+			increase_count++
+		}
 
-      s = append(s, val)
+		prev = val
+	}
+	fmt.Fprintln(os.Stdout, "increase count:", increase_count)
+}
 
-      sum := 0
+func part2(depths []int) {
+	prev := -1
+	increase_count := 0
+	for end := 3; end <= len(depths); end++ {
+		sum := 0
+		for _, val := range depths[end-3 : end] {
+			sum += val
+		}
 
-      if len(s) < 3 {
-        continue
-      }
+		if prev != -1 && sum > prev {
+			increase_count++
+		}
 
-      for i := len(s)-1; i >= len(s)-3; i-- {
-        sum += s[i]
-      }
-     
-      if prev != -1 && sum > prev {
-        increase_count++
-      }
-
-      prev = sum
-    }
-    if err := scanner.Err(); err != nil {
-        fmt.Fprintln(os.Stderr, "reading stdin:", err)
-    } else {
-      fmt.Fprintln(os.Stdout, "increase count:", increase_count)
-    }
+		prev = sum
+	}
+	fmt.Fprintln(os.Stdout, "increase count:", increase_count)
 }

@@ -151,12 +151,8 @@ mod tests {
 
     #[test]
     fn example_fight() {
-        let (Some(boss), Some(player)) = (
-            crate::example("21-test.txt"),
-            crate::example("21-2-test.txt"),
-        ) else {
-            return;
-        };
+        let boss = crate::example("21-test.txt");
+        let player = crate::example("21-2-test.txt");
         let boss = parse(&boss).expect("valid boss stats");
         let mut player = parse(&player).expect("valid player stats");
         assert_eq!(player.turns_to_defeat(&boss), 4);

@@ -43,34 +43,26 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let Some(input) = crate::example("4-test.txt") else {
-            return;
-        };
+        let input = crate::example("4-test.txt");
         assert_eq!(part1(&input).as_deref(), Some("16"));
     }
 
     #[test]
     fn min_instructions_per_barcode() {
-        let Some(input) = crate::example("4-test.txt") else {
-            return;
-        };
+        let input = crate::example("4-test.txt");
         let costs: Vec<usize> = input.lines().map(min_instructions).collect();
         assert_eq!(costs, [3, 2, 5, 4, 1, 1]);
     }
 
     #[test]
     fn part2_example() {
-        let Some(input) = crate::example("4-2-test.txt") else {
-            return;
-        };
+        let input = crate::example("4-2-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("16"));
     }
 
     #[test]
     fn part2_example_already_joined() {
-        let Some(input) = crate::example("4-3-test.txt") else {
-            return;
-        };
+        let input = crate::example("4-3-test.txt");
         assert_eq!(part2(&input).as_deref(), Some("16"));
     }
 }
