@@ -10,8 +10,8 @@ adventofcode/
 ├── 2018/   # Python solutions
 ├── 2019/   # Kotlin solutions (one file per day)
 ├── 2021/   # Go solutions
-├── 2024/   # TypeScript solutions (single-file)
-├── 2025/   # TypeScript solutions (single-file)
+├── 2024/   # TypeScript solutions (one file per day)
+├── 2025/   # TypeScript solutions (one file per day)
 ├── 2026/   # Rust solutions (one file per day)
 └── README.md
 ```
@@ -36,12 +36,12 @@ adventofcode/
 - Each folder contains a `.go` file with the solution. It reads puzzle input from standard input
 
 ### 2024 — TypeScript
-- Consolidated into a single `advent.ts` file containing all daily solutions
+- One file per day in `src/days/` (`day01.ts` through `day16.ts`, `day24.ts` and `day25.ts`), run by `advent.ts`
 - Puzzle inputs stored in `inputs/` (e.g. `1.txt`, `12-test.txt` for test cases)
 - Standard Node.js project (`package.json`, `tsconfig.json`)
 
 ### 2025 — TypeScript
-- Same consolidated pattern as 2024: single `advent.ts` file
+- Same layout as 2024, with `day01.ts` through `day12.ts`
 - Follows a documented convention in [AGENTS.md](2025/AGENTS.md):
   - Per-day functions: `day_N_parser`, `day_N_1`, `day_N_2`
   - Run via `npx ts-node advent.ts <day> <part> [input_file]`
