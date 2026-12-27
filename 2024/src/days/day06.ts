@@ -33,8 +33,8 @@ function day_6_traverse_grid(grid: string[][], row: number, col: number): number
             count++;
         }
 
-        let rowNext = row + directions[dir][0];
-        let colNext = col + directions[dir][1];
+        const rowNext = row + directions[dir][0];
+        const colNext = col + directions[dir][1];
 
         if (rowNext < 0 || rowNext >= grid.length || colNext < 0 || colNext >= grid[row].length) {
             return count;
@@ -56,7 +56,7 @@ export function day_6_2(data: string): number {
     const gridCopy = grid.map(row => row.slice());
 
     // initial traverse to find guard path
-    let [startRow, startCol] = day_6_find_start(grid);
+    const [startRow, startCol] = day_6_find_start(grid);
     day_6_traverse_grid(grid, startRow, startCol);
 
     // test for loops with walls inserted
@@ -78,6 +78,6 @@ export function day_6_2(data: string): number {
 
 export function day_6_1(data: string): number {
     const grid = day_6_parser(data);
-    let [row, col] = day_6_find_start(grid);
+    const [row, col] = day_6_find_start(grid);
     return day_6_traverse_grid(grid, row, col);
 }

@@ -15,10 +15,10 @@ function day_14_parser(data: string): Day14_Robot[] {
     const robots: Day14_Robot[] = [];
     const lines = data.split('\n');
 
-    for (let line of lines) {
-        let match: RegExpMatchArray | null = line.match(/p=(-?\d+),(-?\d+) v=(-?\d+),(-?\d+)/)
+    for (const line of lines) {
+        const match: RegExpMatchArray | null = line.match(/p=(-?\d+),(-?\d+) v=(-?\d+),(-?\d+)/)
         if (match) {
-            let robot = new Day14_Robot();
+            const robot = new Day14_Robot();
             robot.P_X = parseInt(match[1]);
             robot.P_Y = parseInt(match[2]);
             robot.V_X = parseInt(match[3]);
@@ -37,9 +37,9 @@ export function day_14_1(data: string): number {
     const grid_cols = 101;
     const seconds = 100;
 
-    let quadrant_robot_count = new Map<string, number>();
+    const quadrant_robot_count = new Map<string, number>();
     
-    for (let robot of robots) {
+    for (const robot of robots) {
         robot.D_X = day_14_mod(robot.P_X + (robot.V_X * seconds), grid_cols);
         robot.D_Y = day_14_mod(robot.P_Y + (robot.V_Y * seconds), grid_rows);
 
@@ -48,9 +48,9 @@ export function day_14_1(data: string): number {
             continue;
         }
 
-        let quadrant_x = (robot.D_X <= (grid_cols / 2)) ? 0 : 1;
-        let quadrant_y = (robot.D_Y <= (grid_rows / 2)) ? 0 : 1;
-        let quadrant_key = `${quadrant_x},${quadrant_y}`;
+        const quadrant_x = (robot.D_X <= (grid_cols / 2)) ? 0 : 1;
+        const quadrant_y = (robot.D_Y <= (grid_rows / 2)) ? 0 : 1;
+        const quadrant_key = `${quadrant_x},${quadrant_y}`;
 
         if (!quadrant_robot_count.has(quadrant_key)) {
             quadrant_robot_count.set(`${quadrant_x},${quadrant_y}`, 0);
@@ -61,7 +61,7 @@ export function day_14_1(data: string): number {
 
     let safety_factor: number = 0;
     let safety_factor_init = false;
-    for (let [key, value] of quadrant_robot_count) {
+    for (const [key, value] of quadrant_robot_count) {
         console.log(`Quadrant: ${key} - Robot Count: ${value}`);
         if (safety_factor_init) {
             safety_factor = safety_factor * value;
@@ -82,16 +82,16 @@ export function day_14_2(data: string): number {
     const grid_rows = 103;
     const grid_cols = 101;
 
-    let second = 0;
+    let second: number;
     for (second = 100; second < 125; second++) {
         const grid = Array.from({ length: grid_rows }, () => Array(grid_cols).fill('.'));
-        for (let robot of robots) {
+        for (const robot of robots) {
             robot.D_X = day_14_mod(robot.P_X + (robot.V_X * second), grid_cols);
             robot.D_Y = day_14_mod(robot.P_Y + (robot.V_Y * second), grid_rows);    
             grid[robot.D_Y][robot.D_X] = '#';
         }
         console.log(`-------------- Second: ${second}--------------`);
-        for (let row of grid) {
+        for (const row of grid) {
             console.log(row.join(''));
         }
     }

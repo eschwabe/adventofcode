@@ -17,17 +17,17 @@ function day_24_parser(data: string): Map<string, Day24_Node> {
     const nodes = new Map<string, Day24_Node>();
     const lines = data.split('\n');
 
-    for (let line of lines) {
-        let bitMatch: RegExpMatchArray | null = line.match(/([a-z0-9]+): ([0-1])/);
+    for (const line of lines) {
+        const bitMatch: RegExpMatchArray | null = line.match(/([a-z0-9]+): ([0-1])/);
         if (bitMatch) {
-            let node = new Day24_Node();
+            const node = new Day24_Node();
             node.outputId = bitMatch[1];
             node.operator = parseInt(bitMatch[2]) === 0 ? Day24_Operator.Bit0 : Day24_Operator.Bit1;
             nodes.set(node.outputId, node);
         }
-        let gateMatch: RegExpMatchArray | null = line.match(/([a-z0-9]+) (AND|OR|XOR) ([a-z0-9]+) -> ([a-z0-9]+)/);
+        const gateMatch: RegExpMatchArray | null = line.match(/([a-z0-9]+) (AND|OR|XOR) ([a-z0-9]+) -> ([a-z0-9]+)/);
         if (gateMatch) {
-            let node = new Day24_Node();
+            const node = new Day24_Node();
             node.leftInputId = gateMatch[1];
             node.rightInputId = gateMatch[3];
             node.outputId = gateMatch[4];
@@ -46,7 +46,7 @@ function day_24_evaluate(nodes: Map<string, Day24_Node>, nodeId: string): number
         return 0;
     }
 
-    let node = nodes.get(nodeId)!;
+    const node = nodes.get(nodeId)!;
 
     if (node.operator === Day24_Operator.Bit0) {
         return 0;
@@ -69,7 +69,7 @@ function day_24_evaluate(nodes: Map<string, Day24_Node>, nodeId: string): number
 }
 
 function day24_zid(bitPosition: number): string {
-    let prefix = bitPosition < 10 ? 'z0' : 'z';
+    const prefix = bitPosition < 10 ? 'z0' : 'z';
     return prefix + bitPosition.toString();
 }
 

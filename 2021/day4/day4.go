@@ -123,7 +123,7 @@ func part2(game Game, boards []Board) {
 		pickedNumbers[n] = true
 		for i := 0; i < len(boards); i++ {
 
-			if winningBoards[&boards[i]] == true {
+			if winningBoards[&boards[i]] {
 				continue
 			}
 

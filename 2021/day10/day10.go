@@ -100,9 +100,8 @@ func generateNavLine(input string) NavigationLine {
 				fmt.Fprintln(os.Stdout, "Corrupt Line:", navLine, pos)
 				break
 			}
-		} else {
-			// ignore other characters
 		}
+		// ignore other characters
 	}
 
 	if !navLine.corrupt {

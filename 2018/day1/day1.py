@@ -5,7 +5,7 @@ import fileinput
 
 # load file
 nums = []
-with fileinput.input(files='day1-input.txt') as f:
+with fileinput.input(files="day1-input.txt") as f:
     for line in f:
         nums.append(int(line))
 

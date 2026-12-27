@@ -10,7 +10,7 @@ function day_12_find_area_perimeter(plot: string[][], row: number, col: number, 
     let area = 0;
     let perimeter = 0;
     let bulkPerimeter = 0;
-    let perimeterLocations = new Set<string>();
+    const perimeterLocations = new Set<string>();
 
     function validPosition(row: number, col: number): boolean {
         return row >= 0 && row < plot.length && col >= 0 && col < plot[row].length;
@@ -25,9 +25,9 @@ function day_12_find_area_perimeter(plot: string[][], row: number, col: number, 
         area++;
 
         for (let i = 0; i < directions.length; i++) {
-            let [dRow, dCol] = directions[i];
-            let newRow = row + dRow;
-            let newCol = col + dCol;
+            const [dRow, dCol] = directions[i];
+            const newRow = row + dRow;
+            const newCol = col + dCol;
             if (!validPosition(newRow, newCol) || plot[newRow][newCol] != regionType) {
                 perimeterLocations.add(`${row},${col},${i}`);
                 perimeter++;
@@ -42,7 +42,7 @@ function day_12_find_area_perimeter(plot: string[][], row: number, col: number, 
 
     // brute force bulk perimeter calculation
     if (bulk) {
-        let perimeterVisited = new Set<string>();
+        const perimeterVisited = new Set<string>();
         for (let row = 0; row < plot.length; row++) {
             for (let col = 0; col < plot[row].length; col++) {
                 for (let i = 0; i < directions.length; i++) {
@@ -64,12 +64,12 @@ function day_12_find_area_perimeter(plot: string[][], row: number, col: number, 
 
 function day_12_find_regions(data: string, bulk: boolean): number {
     const plot = data.split('\n').map(group => group.split(''));
-    let visited = new Set<string>();
+    const visited = new Set<string>();
     let fenceCost = 0;
 
     for (let row = 0; row < plot.length; row++) {
         for (let col = 0; col < plot[row].length; col++) {
-            let [area, perimeter] = day_12_find_area_perimeter(plot, row, col, visited, bulk);
+            const [area, perimeter] = day_12_find_area_perimeter(plot, row, col, visited, bulk);
             fenceCost += area * perimeter;
             if (area > 0 || perimeter > 0) {
                 console.log(`${plot[row][col]}: area=${area}, perimeter=${perimeter}`);

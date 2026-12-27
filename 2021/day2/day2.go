@@ -48,11 +48,10 @@ func parse() []Command {
 			continue
 		}
 
-		var dir Direction = 0
+		var dir Direction
 		switch params[0] {
 		case "forward":
 			dir = Forward
-			break
 		case "down":
 			dir = Down
 		case "up":

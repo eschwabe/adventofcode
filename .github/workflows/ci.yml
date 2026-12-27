@@ -69,22 +69,41 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
 
-  go-python:
-    name: Go and Python
+  go:
+    name: Go (2021)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: "2021"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version-file: 2021/go.mod
           cache: false
-      - name: Vet Go solutions
-        run: |
-          for file in 2021/*/*.go; do
-            go vet "$file"
-          done
-      - name: Check Python syntax
-        run: python3 -m compileall -q 2018
+      # Also checks formatting and runs go vet.
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.14.0
+          working-directory: "2021"
+      - run: go test ./...
+
+  python:
+    name: Python (2018)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: "2018"
+    env:
+      RUFF: ruff==0.16.9
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run "$RUFF" check
+      - run: pipx run "$RUFF" format --check
+      - run: python3 -m unittest -v

@@ -31,8 +31,8 @@ function day_15_compute_box_gps(grid: string[][]): number {
 
 function day_15_shift_boxes_recurse(grid: string[][], row: number, col: number, rowDir: number, colDir: number): boolean {
 
-    let dRow = row + rowDir;
-    let dCol = col + colDir;
+    const dRow = row + rowDir;
+    const dCol = col + colDir;
     
     // blocked
     if (dRow < 0 || dRow >= grid.length || dCol < 0 || dCol >= grid[dRow].length) {
@@ -51,7 +51,7 @@ function day_15_shift_boxes_recurse(grid: string[][], row: number, col: number, 
 
     // empty, shift
     if (grid[dRow][dCol] === '.') {
-        let tmp = grid[dRow][dCol];
+        const tmp = grid[dRow][dCol];
         grid[dRow][dCol] = grid[row][col];
         grid[row][col] = tmp;
         return true;
@@ -92,11 +92,11 @@ export function day_15_1(data: string): number {
     const [grid, moves] = day_15_parser(data);
     let [row, col] = day_15_find_robot(grid);
     
-    for (let move of moves) {
+    for (const move of moves) {
         [row, col] = day_15_apply_move(grid, row, col, move);
     }
 
-    for(let row of grid) {
+    for(const row of grid) {
         console.log(row.join(''));
     }
 

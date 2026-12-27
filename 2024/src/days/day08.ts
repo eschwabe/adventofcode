@@ -28,22 +28,22 @@ function day_8_find_antinodes(data: string, expand: boolean): number {
     
     const cityMap = day_8_parser(data);
     const antennas = day_8_find_antennas(cityMap);
-    let antinodes = new Set<string>();
+    const antinodes = new Set<string>();
 
-    for (let [antenna, locs] of antennas) {
+    for (const locs of antennas.values()) {
         for (let i = 0; i < locs.length; i++) {
             for (let j = i + 1; j < locs.length; j++) {
 
                 function validAntinode(pos: Day8_GridPosition): boolean {
-                    let valid = pos.row >= 0 && pos.row < cityMap.length && pos.col >= 0 && pos.col < cityMap[0].length;
+                    const valid = pos.row >= 0 && pos.row < cityMap.length && pos.col >= 0 && pos.col < cityMap[0].length;
                     if (valid) {  
                         antinodes.add(JSON.stringify(pos));
                     }
                     return valid;
                 }
 
-                let dRow = locs[j].row - locs[i].row;
-                let dCol = locs[j].col - locs[i].col;
+                const dRow = locs[j].row - locs[i].row;
+                const dCol = locs[j].col - locs[i].col;
 
                 if (!expand) {
                     validAntinode({ row: locs[i].row - dRow, col: locs[i].col - dCol });

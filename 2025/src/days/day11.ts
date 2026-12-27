@@ -12,7 +12,7 @@ interface PathState {
 
 function day_11_parser(data: string): Map<string, Device> {
 
-    let devices = data.split('\n').map(line => {
+    const devices = data.split('\n').map(line => {
         const [id, connections] = line.split(':').map(s => s.trim());
         const device: Device = { id, connectedList: connections ? connections.split(' ').map(s => s.trim()) : [], connectedTo: [] };
         return device;
@@ -53,7 +53,7 @@ function day_11_traverse(currentDevice: Device, requiredDevices: string[], state
     }
 
     let pathCount = 0;
-    let newState = { ...state };
+    const newState = { ...state };
     if (requiredDevices.includes(currentDevice.id)) {
         newState.requiredDevicesFound = new Set(newState.requiredDevicesFound);
         newState.requiredDevicesFound.add(currentDevice.id);

@@ -39,7 +39,7 @@ export function day_5_2(data: string): number {
             if (!rule.has(page[i + 1])) {
                 valid = false;
                 // swap elements and retsart scan
-                let tmp = page[i];
+                const tmp = page[i];
                 page[i] = page[i + 1];
                 page[i + 1] = tmp;
                 i = -1;

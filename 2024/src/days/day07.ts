@@ -1,5 +1,5 @@
 function day_7_evaluation(data: string, concatenation: boolean): number {
-    const equations = data.split('\n').map(group => group.split(/\:\W|\W/).map(group => parseInt(group)));
+    const equations = data.split('\n').map(group => group.split(/:\W|\W/).map(group => parseInt(group)));
     let validSum = 0;
 
     function isValid(total: number, result: number, eq: number[]): boolean {
@@ -12,7 +12,7 @@ function day_7_evaluation(data: string, concatenation: boolean): number {
             (concatenation && isValid(total, parseInt(result.toString() + eq[0].toString()), eq.slice(1)));
     }
 
-    for (let eq of equations) {
+    for (const eq of equations) {
         if (isValid(eq[0], 0, eq.slice(1))) {
             validSum += eq[0];
         }

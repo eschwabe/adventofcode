@@ -25,7 +25,7 @@ function day_2_check_report(report: number[]): number {
             return i;
         }
 
-        let diff = Math.abs(report[i] - report[i + 1]);
+        const diff = Math.abs(report[i] - report[i + 1]);
         if (diff < 1 || diff > 3) {
             return i;
         }

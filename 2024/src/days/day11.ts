@@ -10,7 +10,7 @@ function day_11_apply_rules_recurse(stone: string, remainingBlinks: number, cach
         return 1;
     }
 
-    let totalStones = 0;
+    let totalStones: number;
     if (stone === '0') {
         totalStones = day_11_apply_rules_recurse('1', remainingBlinks - 1, cache);
     }
@@ -29,10 +29,10 @@ function day_11_apply_rules_recurse(stone: string, remainingBlinks: number, cach
 
 function day_11_blinks(data: string, blinks: number): number {
     const stones = data.split(' ');
-    let cache = new Map<string, number>();
+    const cache = new Map<string, number>();
     let stoneCount = 0;
 
-    for (let stone of stones) {
+    for (const stone of stones) {
         stoneCount += day_11_apply_rules_recurse(stone, blinks, cache);
     }
 

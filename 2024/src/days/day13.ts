@@ -11,10 +11,10 @@ function day_13_1_parser(data: string): Day13_ClawMachine[] {
     const clawMachines: Day13_ClawMachine[] = [];
     const sections = data.split(/\n\s*\n/);
 
-    for (let section of sections) {
-        let match: RegExpMatchArray | null = section.match(/Button A\: X\+(\d+), Y\+(\d+)\nButton B\: X\+(\d+), Y\+(\d+)\nPrize\: X\=(\d+), Y\=(\d+)/)
+    for (const section of sections) {
+        const match: RegExpMatchArray | null = section.match(/Button A: X\+(\d+), Y\+(\d+)\nButton B: X\+(\d+), Y\+(\d+)\nPrize: X=(\d+), Y=(\d+)/)
         if (match) {
-            let clawMachine = new Day13_ClawMachine();
+            const clawMachine = new Day13_ClawMachine();
             clawMachine.A_X = parseInt(match[1]);
             clawMachine.A_Y = parseInt(match[2]);
             clawMachine.B_X = parseInt(match[3]);
@@ -44,13 +44,13 @@ function day_13_compute_min_tokens(machine: Day13_ClawMachine, X: number, Y: num
         return -1;
     }
 
-    let cacheKey = `${X},${Y},${A_presses},${B_presses}`;
+    const cacheKey = `${X},${Y},${A_presses},${B_presses}`;
     if (cache.has(cacheKey)) {
         return cache.get(cacheKey)!;
     }
 
-    let a_tokens = day_13_compute_min_tokens(machine, X+machine.A_X, Y+machine.A_Y, A_presses+1, B_presses, cache);
-    let b_tokens = day_13_compute_min_tokens(machine, X+machine.B_X, Y+machine.B_Y, A_presses, B_presses+1, cache);
+    const a_tokens = day_13_compute_min_tokens(machine, X+machine.A_X, Y+machine.A_Y, A_presses+1, B_presses, cache);
+    const b_tokens = day_13_compute_min_tokens(machine, X+machine.B_X, Y+machine.B_Y, A_presses, B_presses+1, cache);
 
     cache.set(`${X+machine.A_X},${Y+machine.A_Y},${A_presses+1},${B_presses}`, a_tokens);
     cache.set(`${X+machine.A_X},${Y+machine.A_Y},${A_presses},${B_presses+1}`, b_tokens);
@@ -71,9 +71,9 @@ export function day_13_1(data: string): number {
 
     const clawMachines = day_13_1_parser(data);
     let total_tokens = 0;
-    for (let machine of clawMachines) {
-        let cache = new Map<string, number>();
-        let min_tokens = day_13_compute_min_tokens(machine, 0, 0, 0, 0, cache);
+    for (const machine of clawMachines) {
+        const cache = new Map<string, number>();
+        const min_tokens = day_13_compute_min_tokens(machine, 0, 0, 0, 0, cache);
         if (min_tokens != -1) {
             total_tokens += min_tokens;
             console.log(`Machine: A(${machine.A_X},${machine.A_Y}), B(${machine.B_X},${machine.B_Y}), P(${machine.P_X},${machine.P_Y}) - Tokens: ${min_tokens}`);

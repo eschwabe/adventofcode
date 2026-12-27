@@ -1,0 +1,14 @@
+version: "2"
+
+linters:
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprintln
+    staticcheck:
+      # Skip the "quick fix" checks, which are only style suggestions.
+      checks: ["all", "-QF*", "-ST*"]
+
+formatters:
+  enable:
+    - gofmt

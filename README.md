@@ -75,7 +75,7 @@ gradle -q run --args="verify"                      # all days against accepted a
 
 **Go (2021):**
 ```bash
-cd 2021/day1 && go run day1.go < input.txt   # your own puzzle input
+cd 2021 && go run ./day1 < inputs/1.txt   # your own puzzle input
 ```
 
 **TypeScript (2024, 2025):**
@@ -118,7 +118,17 @@ cargo run --release -- verify                      # all days against accepted a
 
 ## CI
 
-Pull requests run the Rust tests, `cargo fmt` and `clippy`, a TypeScript type check, `go vet`, and a Python syntax check.
+Pull requests run each year's tests and lint checks. The commands are in [AGENTS.md](AGENTS.md#checks).
+
+| Language | Lint and format |
+| --- | --- |
+| Rust | `clippy`, `cargo fmt` |
+| Kotlin | ktlint |
+| TypeScript | `tsc`, ESLint |
+| Go | `golangci-lint` (includes `gofmt` and `go vet`) |
+| Python | Ruff |
+
+Tests that need a puzzle example are skipped in CI, because the examples aren't committed. Run them locally with the examples saved in `inputs/`.
 
 ## License
 

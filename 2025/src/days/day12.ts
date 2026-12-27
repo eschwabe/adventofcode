@@ -68,6 +68,8 @@ export function day_12_1(data: string): number {
     return count;
 }
 
+// The last day has no part 2 puzzle.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function day_12_2(data: string): number {
     return 0;
 }

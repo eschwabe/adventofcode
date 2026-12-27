@@ -31,14 +31,14 @@ function day_10_find_peaks(topoMap: number[][], row: number, col: number, prevHe
 
 function day_10_find_trailheads(data: string, uniquePaths: boolean): number {
 
-    let topoMap = data.split('\n').map(group => group.split('').map(Number));
+    const topoMap = data.split('\n').map(group => group.split('').map(Number));
     let peaksSum = 0;
 
     // find trailheads
     for (let row = 0; row < topoMap.length; row++) {
         for (let col = 0; col < topoMap[row].length; col++) {
             if (topoMap[row][col] === 0) {
-                let peaks = new Set<string>();
+                const peaks = new Set<string>();
                 day_10_find_peaks(topoMap, row, col, -1, uniquePaths, peaks);
                 peaksSum += peaks.size;
             }
