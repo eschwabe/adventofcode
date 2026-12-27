@@ -1,0 +1,31 @@
+# Checks once a month and opens one pull request per folder.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /2024
+    schedule:
+      interval: monthly
+    groups:
+      npm-2024:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /2025
+    schedule:
+      interval: monthly
+    groups:
+      npm-2025:
+        patterns: ["*"]
+  - package-ecosystem: gradle
+    directory: /2019
+    schedule:
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
