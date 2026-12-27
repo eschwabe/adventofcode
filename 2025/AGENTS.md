@@ -4,7 +4,8 @@
 
 ```
 2025/
-├── advent.ts          # Main solution file with all daily puzzles
+├── advent.ts          # Runner that routes to the right day and part
+├── src/days/          # Solutions, one file per day (day01.ts to day12.ts)
 ├── package.json       # Node.js dependencies
 ├── tsconfig.json      # TypeScript configuration
 ├── inputs/            # Puzzle input files (one per day)
@@ -16,7 +17,7 @@
 
 ### Solution Architecture
 
-All solutions are implemented in a single `advent.ts` file with the following pattern:
+Each day is implemented in its own `src/days/dayNN.ts` file, which exports the two parts:
 
 ```typescript
 // Day N: Puzzle Title
@@ -26,11 +27,11 @@ function day_N_parser(data: string): ParsedType {
     // Parse input into usable data structure
 }
 
-function day_N_1(data: string): number {
+export function day_N_1(data: string): number {
     // Part 1 solution
 }
 
-function day_N_2(data: string): number {
+export function day_N_2(data: string): number {
     // Part 2 solution
 }
 ```
@@ -49,8 +50,9 @@ Examples:
 
 The bottom of `advent.ts` contains a switch statement that routes to the appropriate day/part functions. When adding a new day:
 
-1. Add parser, part 1, and part 2 functions following the naming convention
-2. Add a new case in the switch statement:
+1. Create `src/days/dayNN.ts` with parser, part 1, and part 2 functions following the naming convention
+2. Import both parts at the top of `advent.ts`
+3. Add a new case in the switch statement:
    ```typescript
    case N:
        result = part === 1 ? day_N_1(data) : day_N_2(data);

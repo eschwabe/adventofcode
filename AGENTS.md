@@ -9,15 +9,15 @@ Guidance for coding agents working in this repository.
 | Year | Language | Layout | Guide |
 | --- | --- | --- | --- |
 | 2015, 2026 | Rust, standard library only | `src/days/dayNN.rs` | `AGENTS.md` in each folder |
-| 2025 | TypeScript | all days in `advent.ts` | `2025/AGENTS.md` |
-| 2024 | TypeScript | all days in `advent.ts` | see below |
+| 2025 | TypeScript | `src/days/dayNN.ts` | `2025/AGENTS.md` |
+| 2024 | TypeScript | `src/days/dayNN.ts` | see below |
 | 2021 | Go | `dayN/dayN.go`, no `go.mod` | none |
 | 2019 | Kotlin, standard library only | `src/main/kotlin/advent/days/DayNN.kt` | `2019/AGENTS.md` |
 | 2018 | Python 3 | `dayN/dayN.py` | none |
 
 Read the year's own guide before changing it.
 
-The 2024 runner differs from 2025. Run a day with `npx ts-node advent.ts inputs/1.txt 1.1` (input file, then day and part), and add new days to `functionMap`.
+The 2024 runner differs from 2025. Run a day with `npx ts-node advent.ts inputs/1.txt 1.1` (input file, then day and part), and import new days in `advent.ts` and add them to `functionMap`.
 
 ## Checks
 
