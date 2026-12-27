@@ -33,6 +33,25 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --release
 
+  kotlin:
+    name: Kotlin (2019)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: "2019"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      # Keep the version in step with 2019/mise.toml.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.9.4"
+      - run: gradle check
+
   typescript:
     name: TypeScript (${{ matrix.year }})
     runs-on: ubuntu-latest
