@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # Lets a monthly run check that CI still works when the repository is quiet.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.year }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        year: ["2015", "2026"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.year }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the Rust version pinned in mise.toml
+        run: |
+          version=$(sed -n 's/^rust = "\(.*\)"$/\1/p' mise.toml)
+          rustup toolchain install "$version" --profile minimal --component clippy,rustfmt
+          rustup override set "$version"
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --release
+
+  typescript:
+    name: TypeScript (${{ matrix.year }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        year: ["2024", "2025"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.year }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+  go-python:
+    name: Go and Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - name: Vet Go solutions
+        run: |
+          for file in 2021/*/*.go; do
+            go vet "$file"
+          done
+      - name: Check Python syntax
+        run: python3 -m compileall -q 2018
