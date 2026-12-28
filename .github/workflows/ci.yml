@@ -33,6 +33,27 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --release
 
+  cpp:
+    name: C++ (2016)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: "2016"
+    env:
+      CLANG_TOOLS_VERSION: "23.1.8"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install clang-format and clang-tidy
+        run: |
+          pipx install "clang-format==$CLANG_TOOLS_VERSION"
+          pipx install "clang-tidy==$CLANG_TOOLS_VERSION"
+      - run: clang-format --dry-run -Werror src/*.cpp src/*.h src/days/* tests/*.cpp
+      - run: cmake -B build -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: run-clang-tidy.py -clang-tidy-binary "$(which clang-tidy)" -p build -quiet
+
   kotlin:
     name: Kotlin (2019)
     runs-on: ubuntu-latest
