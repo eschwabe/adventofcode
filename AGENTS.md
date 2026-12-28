@@ -35,6 +35,8 @@ CI runs these on every pull request:
 (cd 2018 && ruff check && ruff format --check && python3 -m unittest)
 ```
 
+A merge needs only the `All checks` job, which passes when every other job does. When you add a job to `ci.yml`, add it to the `needs` list of `all` too; otherwise its failures won't block a merge.
+
 Tests check each day against the examples in its puzzle description. Use only those, never made-up ones.
 
 Examples are in each year's `examples/` folder, as `N-test.txt`, then `N-2-test.txt` for a second one. A missing example fails its test.

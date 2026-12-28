@@ -110,7 +110,6 @@ jobs:
       - run: npm run lint
       - run: npm test
 
-  # The ruleset for master requires a check with this name.
   go-python:
     name: Go and Python
     runs-on: ubuntu-latest
@@ -139,3 +138,17 @@ jobs:
       - name: Test Python solutions
         working-directory: "2018"
         run: python3 -m unittest -v
+
+  # The only check that the ruleset for master requires. List every other job in
+  # `needs`, or a failure there won't block a merge.
+  all:
+    name: All checks
+    if: always()
+    needs: [rust, cpp, kotlin, csharp, typescript, go-python]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless every job passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$RESULTS" || { echo "$RESULTS"; exit 1; }
