@@ -8,6 +8,7 @@ Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning 
 adventofcode/
 ├── 2015/   # Rust solutions (one file per day)
 ├── 2016/   # C++ solutions (one file per day)
+├── 2017/   # C# solutions (one file per day)
 ├── 2018/   # Python solutions
 ├── 2019/   # Kotlin solutions (one file per day)
 ├── 2021/   # Go solutions
@@ -27,6 +28,11 @@ adventofcode/
 - One CMake project, C++20 and its standard library only, with a file per day in `src/days/` (`day01.cpp` through `day25.cpp`)
 - The assembunny computer for days 12, 23 and 25 is in `assembunny.cpp`, and the MD5 hash for days 5, 14 and 17 is in `md5.cpp`
 - Conventions are documented in [AGENTS.md](2016/AGENTS.md)
+
+### 2017 — C#
+- One .NET solution, standard library only, with a file per day in `src/Days/` (`Day01.cs` through `Day25.cs`)
+- The knot hash (days 10 and 14) and the instruction processor (days 18 and 23) are shared in `KnotHash.cs` and `Processor.cs`
+- Conventions are documented in [AGENTS.md](2017/AGENTS.md)
 
 ### 2018 — Python
 - One folder per day (`day1`, `day2`, `day3`)
@@ -73,6 +79,17 @@ cmake -B build && cmake --build build --parallel
 build/advent <day> <part> [input_file]      # defaults to inputs/<day>.txt
 ctest --test-dir build --output-on-failure  # puzzle examples
 build/advent verify                         # all days against accepted answers
+```
+
+**C# (2017):**
+
+The .NET version is pinned in `mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in the folder once.
+
+```bash
+cd 2017
+dotnet run -c Release --project src -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
+dotnet test -c Release                                             # puzzle examples
+dotnet run -c Release --project src -- verify                      # all days against accepted answers
 ```
 
 **Python (2018):**
@@ -142,6 +159,7 @@ Pull requests run each year's tests and lint checks. The commands are in [AGENTS
 | --- | --- |
 | Rust | `clippy`, `cargo fmt` |
 | C++ | clang-format, clang-tidy |
+| C# | `dotnet format`, compiler warnings as errors |
 | Kotlin | ktlint |
 | TypeScript | `tsc`, ESLint |
 | Go | `golangci-lint` (includes `gofmt` and `go vet`) |

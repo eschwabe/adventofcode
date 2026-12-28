@@ -1,0 +1,8 @@
+# Build output
+bin/
+obj/
+
+# Puzzle inputs, text and answers stay out of this repository:
+# https://adventofcode.com/2017/about#faq_copying
+inputs/*
+!inputs/.gitkeep

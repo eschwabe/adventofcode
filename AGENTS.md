@@ -14,6 +14,7 @@ Guidance for coding agents working in this repository.
 | 2021 | Go | `dayN/dayN.go` | none |
 | 2019 | Kotlin, standard library only | `src/main/kotlin/advent/days/DayNN.kt` | `2019/AGENTS.md` |
 | 2018 | Python 3 | `dayN/dayN.py` | none |
+| 2017 | C#, standard library only | `src/Days/DayNN.cs` | `2017/AGENTS.md` |
 | 2016 | C++20, standard library only | `src/days/dayNN.cpp` | `2016/AGENTS.md` |
 
 Read the year's own guide before changing it.
@@ -30,6 +31,7 @@ CI runs these on every pull request:
 (cd 2016 && cmake -B build && cmake --build build --parallel && ctest --test-dir build)   # also clang-format and clang-tidy
 (cd 2025 && npm ci && npm run typecheck && npm run lint && npm test)   # also 2024
 (cd 2021 && golangci-lint run && go test ./...)
+(cd 2017 && dotnet format --verify-no-changes && dotnet test -c Release)
 (cd 2018 && ruff check && ruff format --check && python3 -m unittest)
 ```
 
