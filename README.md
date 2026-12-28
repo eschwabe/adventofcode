@@ -7,6 +7,7 @@ Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning 
 ```
 adventofcode/
 ├── 2015/   # Rust solutions (one file per day)
+├── 2016/   # C++ solutions (one file per day)
 ├── 2017/   # C# solutions (one file per day)
 ├── 2018/   # Python solutions
 ├── 2019/   # Kotlin solutions (one file per day)
@@ -22,6 +23,11 @@ adventofcode/
 ### 2015 — Rust
 - Same layout and runner as 2026, with `day01.rs` through `day25.rs`
 - Conventions are documented in [AGENTS.md](2015/AGENTS.md)
+
+### 2016 — C++
+- One CMake project, C++20 and its standard library only, with a file per day in `src/days/` (`day01.cpp` through `day25.cpp`)
+- The assembunny computer for days 12, 23 and 25 is in `assembunny.cpp`, and the MD5 hash for days 5, 14 and 17 is in `md5.cpp`
+- Conventions are documented in [AGENTS.md](2016/AGENTS.md)
 
 ### 2017 — C#
 - One .NET solution, standard library only, with a file per day in `src/Days/` (`Day01.cs` through `Day25.cs`)
@@ -62,6 +68,18 @@ adventofcode/
 - Puzzle inputs and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying)
 
 ## Running Solutions
+
+**C++ (2016):**
+
+Needs CMake 3.25 or later and a compiler with C++20 support, such as GCC 13 or Clang 18.
+
+```bash
+cd 2016
+cmake -B build && cmake --build build --parallel
+build/advent <day> <part> [input_file]      # defaults to inputs/<day>.txt
+ctest --test-dir build --output-on-failure  # puzzle examples
+build/advent verify                         # all days against accepted answers
+```
 
 **C# (2017):**
 
@@ -140,6 +158,7 @@ Pull requests run each year's tests and lint checks. The commands are in [AGENTS
 | Language | Lint and format |
 | --- | --- |
 | Rust | `clippy`, `cargo fmt` |
+| C++ | clang-format, clang-tidy |
 | C# | `dotnet format`, compiler warnings as errors |
 | Kotlin | ktlint |
 | TypeScript | `tsc`, ESLint |
