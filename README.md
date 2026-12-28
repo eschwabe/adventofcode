@@ -7,6 +7,7 @@ Solutions to puzzles at [adventofcode.com](https://adventofcode.com/), spanning 
 ```
 adventofcode/
 ├── 2015/   # Rust solutions (one file per day)
+├── 2017/   # C# solutions (one file per day)
 ├── 2018/   # Python solutions
 ├── 2019/   # Kotlin solutions (one file per day)
 ├── 2021/   # Go solutions
@@ -21,6 +22,11 @@ adventofcode/
 ### 2015 — Rust
 - Same layout and runner as 2026, with `day01.rs` through `day25.rs`
 - Conventions are documented in [AGENTS.md](2015/AGENTS.md)
+
+### 2017 — C#
+- One .NET solution, standard library only, with a file per day in `src/Days/` (`Day01.cs` through `Day25.cs`)
+- The knot hash (days 10 and 14) and the instruction processor (days 18 and 23) are shared in `KnotHash.cs` and `Processor.cs`
+- Conventions are documented in [AGENTS.md](2017/AGENTS.md)
 
 ### 2018 — Python
 - One folder per day (`day1`, `day2`, `day3`)
@@ -56,6 +62,17 @@ adventofcode/
 - Puzzle inputs and answers are not committed, because Advent of Code [asks people not to share them](https://adventofcode.com/2026/about#faq_copying)
 
 ## Running Solutions
+
+**C# (2017):**
+
+The .NET version is pinned in `mise.toml`. With [mise](https://mise.jdx.dev/), run `mise trust && mise install` in the folder once.
+
+```bash
+cd 2017
+dotnet run -c Release --project src -- <day> <part> [input_file]   # defaults to inputs/<day>.txt
+dotnet test -c Release                                             # puzzle examples
+dotnet run -c Release --project src -- verify                      # all days against accepted answers
+```
 
 **Python (2018):**
 ```bash
@@ -123,6 +140,7 @@ Pull requests run each year's tests and lint checks. The commands are in [AGENTS
 | Language | Lint and format |
 | --- | --- |
 | Rust | `clippy`, `cargo fmt` |
+| C# | `dotnet format`, compiler warnings as errors |
 | Kotlin | ktlint |
 | TypeScript | `tsc`, ESLint |
 | Go | `golangci-lint` (includes `gofmt` and `go vet`) |

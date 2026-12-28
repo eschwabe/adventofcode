@@ -52,6 +52,22 @@ jobs:
           gradle-version: "9.9.4"
       - run: gradle check
 
+  csharp:
+    name: C# (2017)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: "2017"
+    steps:
+      - uses: actions/checkout@v7
+      # Keep the version in step with 2017/mise.toml.
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet format --verify-no-changes
+      - run: dotnet test -c Release
+
   typescript:
     name: TypeScript (${{ matrix.year }})
     runs-on: ubuntu-latest
